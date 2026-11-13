@@ -28,7 +28,7 @@ class SprintCircle(SprintElement):
     def updateSelfBbox(self):
         self.xMin = self.yMin = float('inf')
         self.xMax = self.yMax = float('-inf')
-        self.updateBbox(self.center[0], self.center[1], self.radius + self.width)
+        self.updateBbox(self.center[0], self.center[1], self.radius + self.width / 2)
         
     #Kicad没有直接指定半径，而是指定处于圆弧上的一个点来定义半径
     #注意调用此函数前请先保证设置了圆心坐标

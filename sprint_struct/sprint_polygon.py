@@ -36,8 +36,9 @@ class SprintPolygon(SprintElement):
     def updateSelfBbox(self):
         self.xMin = self.yMin = float('inf')
         self.xMax = self.yMax = float('-inf')
+        halfWidth = self.width / 2
         for (x, y) in self.points:
-            self.updateBbox(x, y, self.width)
+            self.updateBbox(x, y, halfWidth)
             
     def __str__(self):
         if (not self.isValid()):

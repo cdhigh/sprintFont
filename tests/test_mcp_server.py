@@ -1219,7 +1219,8 @@ class TestMcpServer(unittest.TestCase):
         self.assertIn('removeTeardrops', toolNames)
         self.assertIn('roundTracks', toolNames)
         self.assertIn('importFootprint', toolNames)
-        self.assertEqual(len(toolNames), 35)
+        self.assertIn('exportJlcpcb', toolNames)
+        self.assertEqual(len(toolNames), 36)
 
         #测试setBoardSize
         ret = self.callTool('setBoardSize', {'width': 120.5, 'height': 80.0})

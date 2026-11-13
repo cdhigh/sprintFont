@@ -118,6 +118,18 @@ msgstr "SVG 文件"
 msgid "DXF File"
 msgstr "DXF 文件"
 
+#: sprintFont.py:403
+msgid "JLCPCB SMT Files (BOM+CPL)"
+msgstr "嘉立创贴片文件 (BOM+CPL)"
+
+#: sprintFont.py:404
+msgid "JLCPCB BOM File"
+msgstr "嘉立创 BOM 文件"
+
+#: sprintFont.py:405
+msgid "JLCPCB CPL File"
+msgstr "嘉立创 CPL 坐标文件"
+
 #: sprintFont.py:408
 msgid "SVG"
 msgstr "SVG"
@@ -1121,4 +1133,49 @@ msgstr " 拷贝"
 #: utils/widget_right_click.py:32
 msgid " Paste"
 msgstr " 粘贴"
+
+#: sprintFont.py:945
+msgid "Cannot export JLCPCB SMT files due to errors:\n\n"
+msgstr "存在以下错误，无法导出嘉立创 SMT 文件：\n\n"
+
+#: sprintFont.py:949
+msgid "Found possible input mistakes:\n\n"
+msgstr "检测到可能存在输入错误：\n\n"
+
+#: sprintFont.py:949
+msgid "\n\nDo you want to continue exporting?"
+msgstr "\n\n是否仍要继续导出？"
+
+#: conversion/sprint_to_jlcpcb.py:168
+msgid "No SMT components with package found on the board."
+msgstr "板上未找到设置了封装的 SMT 贴片元件。"
+
+#: conversion/sprint_to_jlcpcb.py:173
+msgid "Component(s) have Pick & Place enabled but Package is empty: {}"
+msgstr "以下元件开启了贴片但封装名称为空: {}"
+
+#: conversion/sprint_to_jlcpcb.py:178
+msgid "{} SMT component(s) have an empty Designator."
+msgstr "{} 个 SMT 元件的位号 (Designator) 为空。"
+
+#: conversion/sprint_to_jlcpcb.py:183
+msgid "Designators ending with '?' (unannotated components): {}"
+msgstr "存在以问号结尾的未分配位号: {}"
+
+#: conversion/sprint_to_jlcpcb.py:195
+msgid "Duplicate designators found: {}"
+msgstr "存在重复的位号: {}"
+
+#: conversion/sprint_to_jlcpcb.py:223
+msgid "Same component '{}' ({}) has different LCSC part numbers: {}"
+msgstr "相同规格器件 '{}' ({}) 存在不同的立创料号: {}"
+
+#: conversion/sprint_to_jlcpcb.py:228
+msgid "Same component '{}' ({}) has inconsistent LCSC numbers: [{}] on {}, but missing on {}"
+msgstr "相同规格器件 '{}' ({}) 料号填写不一致: [{}] 赋给了 {}, 但未赋给 {}"
+
+#: conversion/sprint_to_jlcpcb.py:239
+msgid "LCSC part number '{}' is assigned to different components: {}"
+msgstr "立创料号 '{}' 被赋给了不同规格的器件: {}"
+
 

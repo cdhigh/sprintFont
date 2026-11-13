@@ -32,7 +32,40 @@ class SprintText(SprintElement):
     def updateSelfBbox(self):
         self.xMin = self.yMin = float('inf')
         self.xMax = self.yMax = float('-inf')
-        self.updateBbox(self.pos[0], self.pos[1], self.height)
+        if not self.text or not self.height:
+            return
+        #Sprint-Layout标准字体单字符宽度约0.7*height，从pos起点开始延伸
+        charWidth = self.height * {0: 0.5, 1: 0.7, 2: 0.9}.get(self.style, 0.7)
+        textLen = len(self.text) * charWidth
+        textHeight = self.height
+        x, y = self.pos
+        rot = self.rotation % 360
+        if rot == 0:
+            x0, x1 = x, x + textLen
+            y0, y1 = y, y + textHeight
+        elif rot == 90:
+            x0, x1 = x - textHeight, x
+            y0, y1 = y, y + textLen
+        elif rot == 180:
+            x0, x1 = x - textLen, x
+            y0, y1 = y - textHeight, y
+        elif rot == 270:
+            x0, x1 = x, x + textHeight
+            y0, y1 = y - textLen, y
+        else:
+            import math
+            rad = math.radians(rot)
+            pts = [(0, 0), (textLen, 0), (textLen, textHeight), (0, textHeight)]
+            rotPts = [(x + px * math.cos(rad) - py * math.sin(rad),
+                       y + px * math.sin(rad) + py * math.cos(rad)) for px, py in pts]
+            x0 = min(p[0] for p in rotPts)
+            x1 = max(p[0] for p in rotPts)
+            y0 = min(p[1] for p in rotPts)
+            y1 = max(p[1] for p in rotPts)
+        self.xMin = min(x0, x1)
+        self.xMax = max(x0, x1)
+        self.yMin = min(y0, y1)
+        self.yMax = max(y0, y1)
         
     def __str__(self):
         self.text = self.sanitizeText(self.text)

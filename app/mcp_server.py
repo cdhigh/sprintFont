@@ -434,6 +434,7 @@ class SprintMcpServer:
             'exportDsn': self.toolExportDsn,
             'importSes': self.toolImportSes,
             'applyToSprintLayout': self.toolApplyToSprintLayout,
+            'exportJlcpcb': self.toolExportJlcpcb,
         }
 
     #启动HTTP服务器，成功返回(True, 状态文本)，失败返回(False, 错误文本)
@@ -2145,6 +2146,27 @@ class SprintMcpServer:
             'totalElements': len(self.textIo.elements),
             'trackCount': len(self.textIo.getTracks()), 'padCount': len(self.textIo.getPads())}
 
+    #工具：导出嘉立创(JLCPCB)标准的BOM物料清单和CPL贴片坐标文件
+    def toolExportJlcpcb(self, args):
+        from conversion.sprint_to_jlcpcb import JlcpcbGenerator
+        outPath = str(args.get('path') or '').strip()
+        if not outPath:
+            raise McpToolError('path is required (base path or .csv file path)')
+        mode = str(args.get('mode') or 'both').lower()
+        if mode not in ('both', 'bom', 'cpl'):
+            raise McpToolError('mode must be both/bom/cpl')
+        generator = JlcpcbGenerator(self.textIo, pcbHeight=self.textIo.pcbHeight, mode=mode)
+        errors, warnings = generator.validate()
+        if errors:
+            raise McpToolError('JLCPCB validation failed:\n' + '\n'.join(errors))
+        err = generator.generate(outPath, ignoreErrors=True)
+        if err:
+            raise McpToolError('JLCPCB export failed: {}'.format(err))
+        res = {'saved': True, 'path': outPath, 'mode': mode}
+        if warnings:
+            res['warnings'] = warnings
+        return res
+
     #工具：将板图回写给Sprint-Layout并关闭插件
     def toolApplyToSprintLayout(self, args):
         if (self.onApplyRequest is None) or (not self.hasInputFile):
@@ -2540,6 +2562,12 @@ def buildToolDefinitions():
             {
                 'path': prop('Absolute path of the .ses file', 'string'),
                 'trimMode': prop('Optional: trimRouted (default, remove routed ratsnests) / trimAll / keepAll'),
+            }, ['path']),
+        toolDef('exportJlcpcb',
+            'Export JLCPCB standard BOM (Bill of Materials) and CPL (Pick and Place / centroid) CSV files for SMT assembly.',
+            {
+                'path': prop('Absolute file path (e.g. /path/to/board.csv; in "both" mode writes board_BOM.csv and board_CPL.csv)', 'string'),
+                'mode': prop('Optional export mode: "both" (default, BOM+CPL) / "bom" (BOM only) / "cpl" (CPL only)', 'string'),
             }, ['path']),
         toolDef('applyToSprintLayout',
             'Hand the board back to Sprint-Layout: the sprintFont plugin writes the result and closes, '

@@ -65,8 +65,19 @@ class SprintPad(SprintElement):
     def updateSelfBbox(self):
         self.xMin = self.yMin = float('inf')
         self.xMax = self.yMax = float('-inf')
-        width = self.size / 2
-        self.updateBbox(self.pos[0], self.pos[1], width)
+        if self.padType == 'SMDPAD':
+            if not self.rotation:
+                self.updateBboxX(self.pos[0], self.sizeX / 2)
+                self.updateBboxY(self.pos[1], self.sizeY / 2)
+            else:
+                rad = math.radians(self.rotation)
+                halfX = (abs(self.sizeX * math.cos(rad)) + abs(self.sizeY * math.sin(rad))) / 2
+                halfY = (abs(self.sizeX * math.sin(rad)) + abs(self.sizeY * math.cos(rad))) / 2
+                self.updateBboxX(self.pos[0], halfX)
+                self.updateBboxY(self.pos[1], halfY)
+        else:
+            width = self.size / 2
+            self.updateBbox(self.pos[0], self.pos[1], width)
 
     def __str__(self):
         return self.toStr()

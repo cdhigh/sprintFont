@@ -4,6 +4,7 @@
 表示一个元件
 Author: cdhigh <https://github.com/cdhigh>
 """
+import math
 from operator import itemgetter
 from .sprint_element import *
 from .sprint_pad import SprintPad
@@ -151,8 +152,134 @@ class SprintComponent(SprintElement):
             elem.updateSelfBbox()
             self.updateBbox(elem)
 
+    #确定元件图元的实际旋转角(pointAfterRotated顺时针语义,单位度)
+    #优先取焊盘自身的ROTATION(Text-IO图元语义,顺时针为正,与pointAfterRotated一致,实测最可靠)；
+    #无焊盘旋转信息时回退到pickRotation换算：BEGIN_COMPONENT的ROTATION为贴片机语义(顶面元件逆时针为正)，
+    #图元变换角 = 360 - pickRotation (如ROTATION=345 → 图元顺时针15度)
+    def figRotation(self):
+        for p in self.getPads():
+            rot = getattr(p, 'rotation', 0) or 0
+            if rot:
+                return rot % 360
+        rot = getattr(self, 'pickRotation', 0) or 0
+        if rot:
+            return (360 - rot) % 360
+        return 0
+
     #返回此元件的几何中心 (x, y)
-    def centroid(self):
+    #mode: 'copper'(默认) 与Sprint-Layout原生默认行为(Center Copper)完全一致，
+    #      以全部铜皮焊盘(PAD和SMDPAD)的外接矩形中心为准；无焊盘时自动回退为全图元；
+    #      'all' 取全部图元外接矩形中心(Center Copper+Silk)；
+    #      'silk' 仅取丝印图元外接矩形中心(Center Silkscreen，无丝印时回退为全图元)
+    #当元件存在旋转时，先将图元逆向旋转回未旋转局部姿态(0度)计算固有中心，
+    #再正向旋转恢复世界坐标，彻底消除旋转导致的AABB轴对齐投影漂移，与Sprint-Layout贴片中心对齐
+    #旋转角语义(实测验证)：BEGIN_COMPONENT的ROTATION=345为贴片机语义(顶面逆时针为正,345逆=顺15度)；
+    #焊盘ROTATION=1500(0.01度)为Text-IO图元语义(顺时针为正,与pointAfterRotated一致)，两者描述同一姿态：
+    #图元实际变换角 = 360 - pickRotation(顶面)。焊盘rotation是图元姿态的最可靠来源
+    def centroid(self, mode='copper'):
+        figAngle = self.figRotation()
+        if figAngle:
+            from utils.comm_utils import pointAfterRotated
+            from .sprint_pad import PAD_FORM_SQUARE, PAD_FORM_OCTAGON
+
+            if mode == 'copper':
+                elems = self.getPads()
+                if not elems:
+                    elems = self.elements
+            elif mode == 'silk':
+                elems = [e for e in self.elements if getattr(e, 'layerIdx', None) in (LAYER_S1, LAYER_S2)]
+                if not elems:
+                    elems = self.elements
+            else:
+                elems = self.elements
+
+            if elems:
+                anchor = None
+                for e in elems:
+                    if isinstance(e, SprintPad):
+                        anchor = e.pos
+                        break
+                if anchor is None:
+                    first = elems[0]
+                    if hasattr(first, 'points') and first.points:
+                        anchor = first.points[0]
+                    elif hasattr(first, 'center'):
+                        anchor = first.center
+
+                if anchor is not None:
+                    uMin, uMax = float('inf'), float('-inf')
+                    vMin, vMax = float('inf'), float('-inf')
+
+                    for e in elems:
+                        if isinstance(e, SprintPad):
+                            ux, uy = pointAfterRotated(e.pos[0], e.pos[1], anchor[0], anchor[1], -figAngle)
+                            #焊盘在逆旋后局部姿态下的自身朝向偏差(焊盘rotation与元件图元角之差)
+                            delta = ((getattr(e, 'rotation', 0) or 0) - figAngle) % 360
+                            if e.padType == 'SMDPAD':
+                                if delta:
+                                    hw = (abs(e.sizeX * math.cos(math.radians(delta))) + abs(e.sizeY * math.sin(math.radians(delta)))) / 2
+                                    hh = (abs(e.sizeX * math.sin(math.radians(delta))) + abs(e.sizeY * math.cos(math.radians(delta)))) / 2
+                                else:
+                                    hw, hh = e.sizeX / 2, e.sizeY / 2
+                            else:
+                                #通孔焊盘外框与updateSelfBbox保持一致(圆/方/长圆统一按外接方框)
+                                #方/八角焊盘存在90度旋转对称，仅当元件姿态角与焊盘自身rotation不一致时才需旋转外框修正
+                                if delta and (e.form in (PAD_FORM_SQUARE, PAD_FORM_OCTAGON)):
+                                    hw = hh = e.size / 2 * (abs(math.cos(math.radians(delta))) + abs(math.sin(math.radians(delta))))
+                                else:
+                                    hw = hh = e.size / 2
+                            uMin = min(uMin, ux - hw)
+                            uMax = max(uMax, ux + hw)
+                            vMin = min(vMin, uy - hh)
+                            vMax = max(vMax, uy + hh)
+                        elif hasattr(e, 'points') and e.points:
+                            halfW = getattr(e, 'width', 0) / 2
+                            for pt in e.points:
+                                ux, uy = pointAfterRotated(pt[0], pt[1], anchor[0], anchor[1], -figAngle)
+                                uMin = min(uMin, ux - halfW)
+                                uMax = max(uMax, ux + halfW)
+                                vMin = min(vMin, uy - halfW)
+                                vMax = max(vMax, uy + halfW)
+                        elif hasattr(e, 'center'):
+                            halfW = getattr(e, 'width', 0) / 2
+                            r = getattr(e, 'radius', 0) + halfW
+                            ux, uy = pointAfterRotated(e.center[0], e.center[1], anchor[0], anchor[1], -figAngle)
+                            uMin = min(uMin, ux - r)
+                            uMax = max(uMax, ux + r)
+                            vMin = min(vMin, uy - r)
+                            vMax = max(vMax, uy + r)
+
+                    if (uMin != float('inf')) and (uMax != float('-inf')) and (vMin != float('inf')) and (vMax != float('-inf')):
+                        localCx = (uMin + uMax) / 2
+                        localCy = (vMin + vMax) / 2
+                        return pointAfterRotated(localCx, localCy, anchor[0], anchor[1], figAngle)
+
+        #未旋转 (figAngle == 0) 或无法逆旋时，执行常规外接矩形中心计算
+        if mode == 'copper':
+            pads = self.getPads()
+            if pads:
+                for p in pads:
+                    if (p.xMin == float('inf')) or (p.xMax == float('-inf')):
+                        p.updateSelfBbox()
+                padXMin = min(p.xMin for p in pads)
+                padXMax = max(p.xMax for p in pads)
+                padYMin = min(p.yMin for p in pads)
+                padYMax = max(p.yMax for p in pads)
+                if (padXMin != float('inf')) and (padXMax != float('-inf')):
+                    return (padXMin + padXMax) / 2, (padYMin + padYMax) / 2
+        elif mode == 'silk':
+            silkElems = [e for e in self.elements if getattr(e, 'layerIdx', None) in (LAYER_S1, LAYER_S2)]
+            if silkElems:
+                for e in silkElems:
+                    if (e.xMin == float('inf')) or (e.xMax == float('-inf')):
+                        e.updateSelfBbox()
+                silkXMin = min(e.xMin for e in silkElems)
+                silkXMax = max(e.xMax for e in silkElems)
+                silkYMin = min(e.yMin for e in silkElems)
+                silkYMax = max(e.yMax for e in silkElems)
+                if (silkXMin != float('inf')) and (silkXMax != float('-inf')):
+                    return (silkXMin + silkXMax) / 2, (silkYMin + silkYMax) / 2
+        self.updateSelfBbox()
         return (self.xMin + self.xMax) / 2, (self.yMin + self.yMax) / 2
         
     #获取特定板层的所有元素，返回一个列表

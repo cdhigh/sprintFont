@@ -164,7 +164,8 @@ class LcComponent:
             component.idText.text = self.prefix
             component.idText.height = 1
             component.valueText.height = 1
-            component.comment = '{} ({})'.format(self.fpName, self.lcId)
+            #component.comment = '{} ({})'.format(self.fpName, self.lcId)
+            component.comment = self.lcId
             component.package = self.packageName
             textIo.add(component)
             return textIo

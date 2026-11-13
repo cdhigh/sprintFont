@@ -399,7 +399,10 @@ class Application(Application_ui):
         self.lblExportFormat.setText(_('Format'))
         self.supportedExportFormats = {_("Kicad PCB File"): "*.kicad_pcb", _("EasyEDA JSON File"): "*.json",
             _("OpenSCAD File"): "*.scad", _("Layered OpenSCAD File"): "*.scad", 
-            _("SVG File"): "*.svg", _("DXF File"): "*.dxf"}
+            _("SVG File"): "*.svg", _("DXF File"): "*.dxf",
+            _("JLCPCB SMT Files (BOM+CPL)"): "*.csv",
+            _("JLCPCB BOM File"): "*.csv",
+            _("JLCPCB CPL File"): "*.csv"}
         self.cmbExportFormatList = list(self.supportedExportFormats.keys())
         self.cmbExportFormat.config(values=self.cmbExportFormatList)
         self.cmbExportFormat.current(0)
@@ -899,6 +902,7 @@ class Application(Application_ui):
         from conversion.sprint_to_openscad import OpenSCADGenerator
         from conversion.sprint_to_svg import SVGGenerator
         from conversion.sprint_to_dxf import DXFGenerator
+        from conversion.sprint_to_jlcpcb import JlcpcbGenerator
 
         self.saveConfig()
         outFileName = self.txtExportFile.text().strip()
@@ -926,6 +930,23 @@ class Application(Application_ui):
             generator = SVGGenerator(textIo, layers=layer)
         elif outFmt == '*.dxf':
             generator = DXFGenerator(textIo, layers=layer)
+        elif outFmt == '*.csv':
+            currFmt = self.cmbExportFormat.text()
+            if currFmt == _("JLCPCB BOM File"):
+                exportMode = 'bom'
+            elif currFmt == _("JLCPCB CPL File"):
+                exportMode = 'cpl'
+            else:
+                exportMode = 'both'
+            generator = JlcpcbGenerator(textIo, pcbHeight=self.pcbHeight, mode=exportMode)
+            errors, warnings = generator.validate()
+            if errors:
+                showwarning(_('info'), _("Cannot export JLCPCB SMT files due to errors:\n\n") + "\n".join(errors))
+                return
+            if warnings:
+                msg = _("Found possible input mistakes:\n\n") + "\n\n".join(warnings) + _("\n\nDo you want to continue exporting?")
+                if not askyesno(_("warning"), msg):
+                    return
         else:
             showwarning(_('info'), _('Cannot detect export type. Please add a file extension'))
             return

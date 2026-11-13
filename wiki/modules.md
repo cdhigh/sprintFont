@@ -16,6 +16,7 @@
 | develop.md | 开发环境注意事项（Python≥3.6、依赖、VB 窗体换行坑） |
 | README.md | 用户手册（功能用法+截图+版本日志），不是开发文档 |
 | app.ico | 打包图标 |
+| kicad2sprint.py | 独立单文件脚本：将 KiCad 封装（`.kicad_mod`/`.pretty`）直接转换为 Sprint-Layout 6 二进制宏（`.LMK`）与板文件（`.lay6`） |
 
 ## app/ — 业务处理器（主程序与底层模块之间的中间层）
 
@@ -64,6 +65,7 @@
 | sprint_to_openscad.py | TextIO → OpenSCAD 脚本（OpenSCADGenerator，merged/layered 两模式） |
 | sprint_to_svg.py | TextIO → SVG（SVGGenerator，多边形去重、Y 镜像） |
 | sprint_to_dxf.py | TextIO → AutoCAD DXF 文件（DXFGenerator，AC1015/AutoCAD 2000，纯标准库无依赖，支持焊盘/钻孔/走线/圆弧/多边形/文本） |
+| sprint_to_jlcpcb.py | TextIO → 嘉立创 SMT 标准 4 列 BOM (`Comment,Designator,Footprint,LCSC Part #`) 与 5 列 CPL (`Designator,Mid X,Mid Y,Layer,Rotation`) CSV 文件（JlcpcbGenerator），支持自然排序、LCSC料号提取、原生几何中心对齐(Center Copper+Silk)、Package封装过滤与信息合法性校验(位号为空/重复/?未分配、同器件不同料号) |
 | svg_to_polygon.py | SVG → TextIO（svgToPolygon）：线条模式(Track 描线) / 多边形模式(Polygon 填充)，fontTools 解析 path |
 | netlist_builder.py | `NetlistBuilder` + `UnionFind`：铜层元素几何相交 → 网表（v1.9 新增，kicad/lceda 导出共用） |
 
@@ -105,12 +107,13 @@
 | test_svg_export.py | SVG 导出独立脚本，**当前是坏的**（调用了不存在的 textIo.parse()，见 pitfalls.md） |
 | test_dxf_export.py | DXF 导出单元测试（焊盘/钻孔/走线/圆弧/覆铜/文字/单层与全层） |
 | test_mcp_server.py | MCP服务器单元测试（HTTP传输/JSON-RPC/全部工具），可独立运行：`python tests/test_mcp_server.py` |
+| test_jlcpcb_export.py | JLCPCB BOM+CPL 导出单元测试（焊盘中心计算、BOM分组自然排序、LCSC料号匹配、CPL坐标转换与文件生成） |
 
 ## 其他目录
 
 | 目录 | 职责 |
 |---|---|
 | i18n/ | gettext 翻译：messages.pot 模板 + <lang>/LC_MESSAGES/messages.po|.mo，语言 en/zh_cn/de/es/pt/fr/ru/tr |
-| docs/ | README 用截图 + Specctra/ELECTRA 规格PDF（DSN/SES 格式参考） |
+| docs/ | README 用截图 + Specctra/ELECTRA 规格PDF（DSN/SES 格式参考）+ `lay6_lmk_format.md`（Sprint-Layout 6 `.lay6`/`.LMK` 二进制文件格式规范） |
 | build/ | cx_Freeze 打包产物（不入库） |
 | wiki/ | 本知识库 |

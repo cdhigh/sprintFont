@@ -26,8 +26,9 @@ class SprintTrack(SprintElement):
     def updateSelfBbox(self):
         self.xMin = self.yMin = float('inf')
         self.xMax = self.yMax = float('-inf')
+        halfWidth = self.width / 2
         for (x, y) in self.points:
-            self.updateBbox(x, y, self.width)
+            self.updateBbox(x, y, halfWidth)
 
     #增加一个点
     #如果y=None，则x为一个点定义(x,y)
