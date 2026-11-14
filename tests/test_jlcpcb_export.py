@@ -181,24 +181,26 @@ class TestJlcpcbExport(unittest.TestCase):
 
         textIo.add(comp)
 
-        #验证：figRotation从焊盘ROTATION=1500(15°)读取图元角，逆旋-15°归位后刚体中心正旋恢复
+        #实测来自345.txt: 用户导入C27438后点旋转1次(345°)，SL原生导出CPL坐标为 (34.5348, 78.9962)
+        #通过逆向layout60.exe 0x63bd2c确认SL实际算法：
+        #rem = Round(pickRotation) % 90，焊盘绕原点逆旋rem求AABB中心后再正旋rem。
+        #sprintFont严格对齐SL 0x63bd2c逻辑，输出坐标与SL 1:1一致。
         self.assertEqual(comp.figRotation(), 15)
         cx, cy = comp.centroid(mode='copper')
-        self.assertAlmostEqual(cx, 34.7032, places=3)
-        self.assertAlmostEqual(cy, 21.0916, places=3)
+        self.assertAlmostEqual(cx, 34.5348, places=3)
+        self.assertAlmostEqual(cy, 21.0037, places=3)
 
         gen = JlcpcbGenerator(textIo, pcbHeight=100.0, mirrorY=True)
         headers, rows = gen.buildCplData()
         self.assertEqual(len(rows), 1)
         des, midX, midY, layer, rot = rows[0]
         self.assertEqual(des, 'H1')
-        self.assertEqual(midX, 34.7032)
-        self.assertEqual(midY, 78.9084)
+        self.assertEqual(midX, 34.5348)
+        self.assertAlmostEqual(midY, 78.9962, places=3)
         self.assertEqual(rot, 345.0)
 
-    #测试：C27438在0°/45°/90°姿态下(用户在属性框修改Rotation的路径)，sprintFont刚体算法
-    #与Sprint-Layout原生导出1:1吻合(2026-11-13四组实测数据回归)。
-    #345°实测差异源于SL"插入后旋转操作未重算十字"的特性(见testCentroidC27438RealBoard345注释)。
+    #测试：C27438在0°/45°/90°/345°姿态下，sprintFont对齐SL 0x63bd2c算法
+    #与Sprint-Layout原生导出1:1吻合(四组实测数据回归)。
     def testCentroidC27438AllAnglesMatchSprintLayout(self):
         from sprint_struct.sprint_track import SprintTrack
         from utils.comm_utils import pointAfterRotated
@@ -236,8 +238,13 @@ class TestJlcpcbExport(unittest.TestCase):
                 comp.add(pad)
             return comp
 
-        #Sprint-Layout实测(改Rotation属性路径, CPL坐标):
-        slExpected = {0: (34.7043, 78.9165), 45: (34.6950, 78.9386), 90: (34.6729, 78.9478)}
+        #Sprint-Layout 6.0实测(CPL坐标):
+        slExpected = {
+            0: (34.7043, 78.9165),
+            45: (34.6950, 78.9386),
+            90: (34.6729, 78.9478),
+            345: (34.5348, 78.9962)
+        }
 
         for rotation, expected in slExpected.items():
             comp = buildComp()
@@ -255,6 +262,44 @@ class TestJlcpcbExport(unittest.TestCase):
                                    msg='rotation=%d MidX' % rotation)
             self.assertAlmostEqual(round(100.0 - cy, 4), expected[1], places=3,
                                    msg='rotation=%d MidY' % rotation)
+
+    #测试：SMD器件 C52989064 (TDSON-8非对称SMD焊盘)在旋转15°时，sprintFont导出的CPL坐标与Sprint-Layout原生导出的(32.0767, 74.9088)完全吻合
+    def testCentroidC52989064SmdRotated15(self):
+        textIo = SprintTextIO(100.0, 100.0)
+        comp = SprintComponent()
+        comp.idText.text = 'U1'
+        comp.comment = 'C52989064'
+        comp.package = 'TDSON-8_L5.9-W5.2-P1.27-BL-1'
+        comp.pickRotation = 15
+
+        #来自 test.lay6 实测数据 (旋转15°后):
+        padsData = [
+            (31.8712, 24.2758, 4.4099, 4.5499, 345.0),
+            (34.6300, 27.2116, 0.5000, 0.9000, 345.0),
+            (33.4032, 27.5404, 0.5000, 0.9000, 345.0),
+            (32.1765, 27.8691, 0.5000, 0.9000, 345.0),
+            (30.9498, 28.1977, 0.5000, 0.9000, 345.0),
+        ]
+        for px, py, sx, sy, rot in padsData:
+            p = SprintPad(padType='SMDPAD', layerIdx=LAYER_C1)
+            p.pos = (px, py)
+            p.sizeX, p.sizeY = sx, sy
+            p.rotation = rot
+            comp.add(p)
+
+        textIo.add(comp)
+        cx, cy = comp.centroid(mode='copper')
+        self.assertAlmostEqual(cx, 32.0767, places=3)
+        self.assertAlmostEqual(100.0 - cy, 74.9088, places=3)
+
+        gen = JlcpcbGenerator(textIo, pcbHeight=100.0, mirrorY=True)
+        headers, rows = gen.buildCplData()
+        self.assertEqual(len(rows), 1)
+        des, midX, midY, layer, rot = rows[0]
+        self.assertEqual(des, 'U1')
+        self.assertAlmostEqual(midX, 32.0767, places=3)
+        self.assertAlmostEqual(midY, 74.9088, places=3)
+        self.assertEqual(rot, 15.0)
 
     #测试：继电器等器件在 mode='copper'、mode='all' 与 mode='silk' 模式下的中心点差异
     def testCentroidRelayModes(self):

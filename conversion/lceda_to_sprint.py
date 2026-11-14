@@ -67,7 +67,8 @@ class LcComponent:
     #lcId: 力创的封装ID(以C开头，后接几位数字)
     def __init__(self):
         self.lcId = ''
-        self.fpUuid = self.fpName = self.fpShape = self.fpPackage = self.prefix = ''
+        self.fpUuid = self.fpName = self.fpShape = self.fpPackage = self.packageName = self.prefix = ''
+        self.fpHead = None
         self.importText = False
         self.handlers = {
             "TRACK": self.handleTrack,
@@ -101,7 +102,7 @@ class LcComponent:
         #创建实例返回
         ins = LcComponent()
         ins.lcId = lcId
-        ins.fpName, ins.packageName, ins.prefix, ins.fpShape = ins.fetchFpInfoFromUuid(fpUuid, easyEdaSite)
+        ins.fpName, ins.packageName, ins.prefix, ins.fpShape, ins.fpHead = ins.fetchFpInfoFromUuid(fpUuid, easyEdaSite)
         #print(ins.fpShape) #TODO
         return ins
 
@@ -120,7 +121,7 @@ class LcComponent:
             return _('The content is not a valid json format')
 
         ins = LcComponent()
-        ins.fpName, ins.packageName, ins.prefix, ins.fpShape = ins.fetchFpInfoFromLocalJson(data)
+        ins.fpName, ins.packageName, ins.prefix, ins.fpShape, ins.fpHead = ins.fetchFpInfoFromLocalJson(data)
         return ins
     
     #判断是否是力创EDA的组件ID，为字母C+数字
@@ -167,10 +168,38 @@ class LcComponent:
             #component.comment = '{} ({})'.format(self.fpName, self.lcId)
             component.comment = self.lcId
             component.package = self.packageName
+            self.normalizeComponentOrigin(component)
             textIo.add(component)
             return textIo
         else:
             return None
+
+    #将元件原点归一化到(0, 0)，便于Sprint-Layout粘鼠标放置
+    def normalizeComponentOrigin(self, component: SprintComponent):
+        component.updateSelfBbox()
+        ox, oy = None, None
+
+        if isinstance(self.fpHead, dict):
+            hx = self.fpHead.get('x')
+            hy = self.fpHead.get('y')
+            if (hx is not None) and (hy is not None):
+                try:
+                    candX = mil2mm(hx)
+                    candY = mil2mm(hy)
+                    w = component.xMax - component.xMin
+                    h = component.yMax - component.yMin
+                    margin = max(5.0, max(w, h))
+                    if ((component.xMin - margin) <= candX <= (component.xMax + margin) and
+                        (component.yMin - margin) <= candY <= (component.yMax + margin)):
+                        ox, oy = candX, candY
+                except:
+                    pass
+
+        if (ox is None) or (oy is None):
+            ox, oy = component.centroid('copper')
+
+        if (ox != 0.0) or (oy != 0.0):
+            component.moveByOffset(-ox, -oy)
 
     #联网获取一个json信息，返回 (errMsg, jsonObj)
     @classmethod
@@ -207,45 +236,57 @@ class LcComponent:
         #获取到封装ID
         return ('', result[-1].get('component_uuid', ''))
     
-    #联网获取封装绘制信息，返回(fpName, packageName, prefix, fpShape)
+    #联网获取封装绘制信息，返回(fpName, packageName, prefix, fpShape, fpHead)
     @classmethod
     def fetchFpInfoFromUuid(cls, fpUuid: str, easyEdaSite: str):
         url = LC_FOOTPRINT_INFO_URI.format(fpUuid) if (easyEdaSite.lower() != 'cn') else LC_FOOTPRINT_INFO_URI_CN.format(fpUuid)
         errMsg, lcJsonData = cls.fetchJsonFromLc(url)
         if errMsg:
             print(errMsg)
-            return ('', '', '', '')
+            return ('', '', '', '', None)
         else:
             return cls.fetchFpInfoFromWebJson(lcJsonData)
 
-    #从网络获取到的json包里面提取封装绘制信息，返回(fpName, packageName, prefix, fpShape)
+    #从网络获取到的json包里面提取封装绘制信息，返回(fpName, packageName, prefix, fpShape, fpHead)
     @classmethod
     def fetchFpInfoFromWebJson(cls, data: dict):
         result = data.get('result', '')
         if not result or not isinstance(result, dict):
-            return ('', '', '', '')
+            return ('', '', '', '', None)
 
         name = result.get('title', '')
         dataStr = result.get('dataStr', {})
 
         shape = dataStr.get('shape', '') if isinstance(dataStr, dict) else ''
+        head = dataStr.get('head', {}) if isinstance(dataStr, dict) else {}
+
+        if not shape and not head:
+            try:
+                pkgDetail = result.get('packageDetail', {})
+                dataStr = pkgDetail.get('dataStr', {})
+                shape = dataStr.get('shape', '')
+                head = dataStr.get('head', {})
+                if not name:
+                    name = pkgDetail.get('title', '')
+            except:
+                pass
         
         try:
-            packageName = dataStr['head']['c_para']['package']
+            packageName = head['c_para']['package']
         except:
             packageName = ''
 
         try:
-            prefix = dataStr['head']['c_para']['pre']
+            prefix = head['c_para']['pre']
         except:
             prefix = ''
 
         if not name:
             name = "NoName"
             
-        return (name, packageName, prefix, shape)
+        return (name, packageName, prefix, shape, head)
 
-    #从本地的json包里面提取封装绘制信息，返回(fpName, packageName, prefix, fpShape)
+    #从本地的json包里面提取封装绘制信息，返回(fpName, packageName, prefix, fpShape, fpHead)
     def fetchFpInfoFromLocalJson(self, data: dict):
         shape = data.get('shape', '')
         head = data.get('head', '')
@@ -258,9 +299,9 @@ class LcComponent:
                 dataStr = data['result']['packageDetail']['dataStr']
                 shape = dataStr['shape']
                 head = dataStr['head']
-                title = data['result']['packageDetail']['title']
+                title = data['result']['packageDetail'].get('title', title)
             except:
-                return ('', '', '', '')
+                return ('', '', '', '', None)
         
         try:
             packageName = head['c_para']['package']
@@ -272,7 +313,7 @@ class LcComponent:
         except:
             prefix = ''
 
-        return (title, packageName, prefix, shape)
+        return (title, packageName, prefix, shape, head)
 
     #分析Track对象
     #TRACK~0.591~3~~420.6665 298.189 421.2009 298.189~gge138~0
@@ -434,7 +475,8 @@ class LcComponent:
         spCir.setByStartEndRadius(startX, startY, radiusX, radiusY, 
             axisAngle, bigArc, clockwise, endX, endY)
         
-        component.add(spCir)
+        if spCir.isValid():
+            component.add(spCir)
             
     #处理圆形
     #cx,cy,radius,stroke_width,layer_id,id,is_locked

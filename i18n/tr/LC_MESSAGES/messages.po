@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-26 20:07-0300\n"
+"POT-Creation-Date: 2026-11-13 22:47-0300\n"
 "PO-Revision-Date: 2024-12-23 22:42-0300\n"
 "Last-Translator: \n"
 "Language-Team: sprintFont <LL@li.org>\n"
@@ -74,7 +74,7 @@ msgstr "Süper ince (süper yavaş)"
 msgid "Fine (slow)"
 msgstr "İnce (yavaş)"
 
-#: sprintFont.py:374 sprintFont.py:471 sprintFont.py:476
+#: sprintFont.py:374 sprintFont.py:472 sprintFont.py:477
 msgid "Normal"
 msgstr "Normal"
 
@@ -106,7 +106,7 @@ msgstr "EasyEDA JSON Dosyası"
 msgid "OpenSCAD File"
 msgstr "OpenSCAD Dosyası"
 
-#: sprintFont.py:401 sprintFont.py:923
+#: sprintFont.py:401 sprintFont.py:925
 msgid "Layered OpenSCAD File"
 msgstr "Katmanlı OpenSCAD Dosyası"
 
@@ -118,111 +118,115 @@ msgstr "SVG Dosyası"
 msgid "DXF File"
 msgstr "DXF Dosyası"
 
-#: sprintFont.py:408
+#: sprintFont.py:403
+msgid "JLCPCB SMT Files (BOM+CPL)"
+msgstr "JLCPCB SMT Dosyaları (BOM+CPL)"
+
+#: sprintFont.py:409
 msgid "SVG"
 msgstr "SVG"
 
-#: sprintFont.py:408
+#: sprintFont.py:409
 msgid "Qrcode"
 msgstr "Qrcode"
 
-#: sprintFont.py:413 sprintFont.py:461
+#: sprintFont.py:414 sprintFont.py:462
 msgid "Track"
 msgstr "Hat"
 
-#: sprintFont.py:413
+#: sprintFont.py:414
 msgid "Polygon"
 msgstr "Poligon"
 
-#: sprintFont.py:437
+#: sprintFont.py:438
 msgid "PTH pad"
 msgstr "PTH pad"
 
-#: sprintFont.py:437 sprintFont.py:461
+#: sprintFont.py:438 sprintFont.py:462
 msgid "SMD pad"
 msgstr "SMD pad"
 
-#: sprintFont.py:437
+#: sprintFont.py:438
 msgid "PTH/SMD"
 msgstr "PTH/SMD"
 
-#: sprintFont.py:442
+#: sprintFont.py:443
 msgid "Tangent"
 msgstr "Tanjant Yayı"
 
-#: sprintFont.py:442
+#: sprintFont.py:443
 msgid "Three-point"
 msgstr "Üç Nokta Yay"
 
-#: sprintFont.py:442
+#: sprintFont.py:443
 msgid "Bezier"
 msgstr "Bezier Eğrisi"
 
-#: sprintFont.py:456
+#: sprintFont.py:457
 msgid "Single-sided"
 msgstr "Tek taraflı"
 
-#: sprintFont.py:456
+#: sprintFont.py:457
 msgid "Double-sided"
 msgstr "Çift taraflı"
 
-#: sprintFont.py:461 ui/sprint_font_ui.py:1518
+#: sprintFont.py:462 ui/sprint_font_ui.py:1518
 msgid "Text"
 msgstr "Metin"
 
-#: sprintFont.py:461
+#: sprintFont.py:462
 msgid "Pad"
 msgstr "Ped"
 
-#: sprintFont.py:471
+#: sprintFont.py:472
 msgid "Thin"
 msgstr "İnce"
 
-#: sprintFont.py:471
+#: sprintFont.py:472
 msgid "Bold"
 msgstr "Kalın"
 
-#: sprintFont.py:476
+#: sprintFont.py:477
 msgid "Narrow"
 msgstr "Dar"
 
-#: sprintFont.py:476
+#: sprintFont.py:477
 msgid "Wide"
 msgstr "Geniş"
 
-#: sprintFont.py:495
+#: sprintFont.py:496
 msgid "Round"
 msgstr "Yuvarlak"
 
-#: sprintFont.py:495
+#: sprintFont.py:496
 msgid "Octagon"
 msgstr "Sekizgen"
 
-#: sprintFont.py:495
+#: sprintFont.py:496
 msgid "Square"
 msgstr "Kare"
 
-#: sprintFont.py:496
+#: sprintFont.py:497
 msgid "Round, horizontal"
 msgstr "Yuvarlak, yatay"
 
-#: sprintFont.py:496
+#: sprintFont.py:497
 msgid "Octagon, horizontal"
 msgstr "Sekizgen, yatay"
 
-#: sprintFont.py:496
+#: sprintFont.py:497
 msgid "Rectangle, horizontal"
 msgstr "Dikdörtgen, yatay"
 
-#: sprintFont.py:497
+#: sprintFont.py:498
 msgid "Round, vertical"
 msgstr "Yuvarlak, dikey"
 
-#: sprintFont.py:497
+#: sprintFont.py:498
 msgid "Octagon, vertical"
 msgstr "Sekizgen, dikey"
 
-#: sprintFont.py:497
+#: sprintFont.py:498
 msgid "Rectangle, vertical"
 msgstr "Dikdörtgen, dikey"
 
@@ -232,21 +236,21 @@ msgstr "Dikdörtgen, dikey"
 #: app/pcb_enhancements.py:40 app/pcb_enhancements.py:50
 #: app/pcb_enhancements.py:53 app/pcb_enhancements.py:203
 #: app/pcb_enhancements.py:221 app/pcb_enhancements.py:224
-#: app/pcb_enhancements.py:242 app/settings_dialog.py:374 sprintFont.py:594
-#: sprintFont.py:621 sprintFont.py:681 sprintFont.py:716 sprintFont.py:828
-#: sprintFont.py:847 sprintFont.py:849 sprintFont.py:883 sprintFont.py:886
-#: sprintFont.py:888 sprintFont.py:907 sprintFont.py:910 sprintFont.py:930
-#: sprintFont.py:939 sprintFont.py:941 sprintFont.py:961 sprintFont.py:969
-#: sprintFont.py:974 sprintFont.py:987 sprintFont.py:991 sprintFont.py:1003
-#: sprintFont.py:1012 sprintFont.py:1083 sprintFont.py:1155 sprintFont.py:1164
-#: sprintFont.py:1214 sprintFont.py:1222 sprintFont.py:1286 sprintFont.py:1290
-#: sprintFont.py:1297 sprintFont.py:1301 sprintFont.py:1340 sprintFont.py:1351
-#: sprintFont.py:1373 sprintFont.py:1488 sprintFont.py:1492 sprintFont.py:1497
-#: sprintFont.py:1500 sprint_struct/wire_pair_tuner.py:92
+#: app/pcb_enhancements.py:242 app/settings_dialog.py:375 sprintFont.py:595
+#: sprintFont.py:622 sprintFont.py:682 sprintFont.py:717 sprintFont.py:829
+#: sprintFont.py:848 sprintFont.py:850 sprintFont.py:884 sprintFont.py:887
+#: sprintFont.py:889 sprintFont.py:909 sprintFont.py:912 sprintFont.py:942
+#: sprintFont.py:949 sprintFont.py:958 sprintFont.py:960 sprintFont.py:980
+#: sprintFont.py:988 sprintFont.py:993 sprintFont.py:1006 sprintFont.py:1010
+#: sprintFont.py:1022 sprintFont.py:1031 sprintFont.py:1102 sprintFont.py:1174
+#: sprintFont.py:1183 sprintFont.py:1233 sprintFont.py:1241 sprintFont.py:1305
+#: sprintFont.py:1309 sprintFont.py:1316 sprintFont.py:1320 sprintFont.py:1359
+#: sprintFont.py:1370 sprintFont.py:1392 sprintFont.py:1507 sprintFont.py:1511
+#: sprintFont.py:1516 sprintFont.py:1519 sprint_struct/wire_pair_tuner.py:92
 msgid "info"
 msgstr "Bilgi"
 
-#: sprintFont.py:594
+#: sprintFont.py:595
 #, python-brace-format
 msgid ""
 "Failed to parse input file:\n"
@@ -259,57 +263,57 @@ msgstr ""
 "\n"
 "Yalnızca yeni eklenen öğeler Sprint-Layout'a geri aktarılabilir."
 
-#: app/settings_dialog.py:194 sprintFont.py:642
+#: app/settings_dialog.py:194 sprintFont.py:643
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: sprintFont.py:681
+#: sprintFont.py:682
 msgid "MCP board can only be applied when launched from Sprint-Layout"
 msgstr ""
 "MCP kartı yalnızca Sprint-Layout üzerinden başlatıldığında uygulanabilir"
 
-#: sprintFont.py:716
+#: sprintFont.py:717
 msgid "No elements to transfer to Sprint-Layout"
 msgstr "Sprint-Layout'a aktarılacak hiçbir öğe yok"
 
-#: sprintFont.py:727
+#: sprintFont.py:728
 msgid "Kicad footprint"
 msgstr "Kicad Yüzey Yapısı"
 
-#: sprintFont.py:728
+#: sprintFont.py:729
 msgid "easyEDA footprint"
 msgstr "EasyEDA Yüzey Yapısı"
 
-#: sprintFont.py:728 sprintFont.py:740 sprintFont.py:757 sprintFont.py:763
-#: sprintFont.py:772 sprintFont.py:1075
+#: sprintFont.py:729 sprintFont.py:741 sprintFont.py:758 sprintFont.py:764
+#: sprintFont.py:773 sprintFont.py:1094
 msgid "All files"
 msgstr "Tüm Dosyalar"
 
-#: sprintFont.py:739
+#: sprintFont.py:740
 msgid "All supported files"
 msgstr "Tüm desteklenen dosyalar"
 
-#: sprintFont.py:757
+#: sprintFont.py:758
 msgid "SVG files"
 msgstr "SVG dosyaları"
 
-#: sprintFont.py:763
+#: sprintFont.py:764
 msgid "Specctra DSN files"
 msgstr "Specctra DSN Dosyaları"
 
-#: sprintFont.py:772
+#: sprintFont.py:773
 msgid "Specctra session files"
 msgstr "Specctra Oturum Dosyaları"
 
-#: sprintFont.py:828
+#: sprintFont.py:829
 msgid "Text is empty"
 msgstr "Metin Boş"
 
-#: sprintFont.py:847
+#: sprintFont.py:848
 msgid "Failed to generate text"
 msgstr "Metin Üretilemedi"
 
-#: sprintFont.py:886
+#: sprintFont.py:887
 msgid ""
 "Failed to parse content\n"
 "Maybe Id error or Internet disconnected?"
@@ -317,19 +321,49 @@ msgstr ""
 "İçerik Ayrıştırma Hatası:\n"
 "Belki ID hatası veya internet bağlantısı yok?"
 
-#: sprintFont.py:888
+#: sprintFont.py:889
 msgid "Failed to parse file content"
 msgstr "Dosya İçeriği Ayrıştırılamadı"
 
-#: sprintFont.py:907 sprintFont.py:961 sprintFont.py:1003
+#: sprintFont.py:909 sprintFont.py:980 sprintFont.py:1022
 msgid "Input is empty"
 msgstr "Girdi Boş"
 
-#: sprintFont.py:910 sprintFont.py:930
+#: sprintFont.py:912 sprintFont.py:949
 msgid "Cannot detect export type. Please add a file extension"
 msgstr "Dışa aktarma türü belirlenemedi. Lütfen bir dosya uzantısı ekleyin"
 
-#: sprintFont.py:939 sprintFont.py:1083
+#: sprintFont.py:942
+msgid ""
+"Cannot export JLCPCB SMT files due to errors:\n"
+"\n"
+msgstr ""
+"Hatalar nedeniyle JLCPCB SMT dosyaları dışarı aktarılamıyor:\n"
+"\n"
+
+#: sprintFont.py:945
+msgid ""
+"Found possible input mistakes:\n"
+"\n"
+msgstr ""
+"Olası giriş hataları bulundu:\n"
+"\n"
+
+#: sprintFont.py:945
+msgid ""
+"\n"
+"\n"
+"Do you want to continue exporting?"
+msgstr ""
+"\n"
+"\n"
+"Dışarı aktarmaya devam etmek istiyor musunuz?"
+
+#: sprintFont.py:946
+msgid "warning"
+msgstr "uyarı"
+
+#: sprintFont.py:958 sprintFont.py:1102
 #, python-brace-format
 msgid ""
 "Failed to save file.\n"
@@ -338,20 +372,20 @@ msgstr ""
 "Dosya Kaydedilemedi.\n"
 "{}"
 
-#: sprintFont.py:941
+#: sprintFont.py:960
 msgid "Export file successfully"
 msgstr "Dosya başarıyla dışa aktarıldı"
 
 #: app/autorouter_handler.py:26 app/autorouter_handler.py:58
-#: app/footprint_svg_handler.py:54 sprintFont.py:974 sprintFont.py:1214
+#: app/footprint_svg_handler.py:54 sprintFont.py:993 sprintFont.py:1233
 msgid "The file format is not supported"
 msgstr "Dosya Formatı Desteklenmiyor"
 
-#: sprintFont.py:991
+#: sprintFont.py:1010
 msgid "Convert svg image failed"
 msgstr "SVG Görüntü Dönüştürme Başarısız"
 
-#: sprintFont.py:1012
+#: sprintFont.py:1031
 #, python-brace-format
 msgid ""
 "File does not exist\n"
@@ -360,47 +394,47 @@ msgstr ""
 "Dosya Bulunamıyor\n"
 "{}"
 
-#: sprintFont.py:1075
+#: sprintFont.py:1094
 msgid "Save to a text file"
 msgstr "Metin Dosyasına Kaydet"
 
-#: sprintFont.py:1075
+#: sprintFont.py:1094
 msgid "Text files"
 msgstr "Metin Dosyaları"
 
-#: sprintFont.py:1111
+#: sprintFont.py:1130
 msgid "  New version found, double-click to show details"
 msgstr "  Yeni sürüm bulundu, detayları göstermek için çift tıklayın"
 
-#: sprintFont.py:1119
+#: sprintFont.py:1138
 msgid "Item"
 msgstr "Öğe"
 
-#: sprintFont.py:1120
+#: sprintFont.py:1139
 msgid "Value"
 msgstr "Değer"
 
-#: sprintFont.py:1122 sprintFont.py:1144
+#: sprintFont.py:1141 sprintFont.py:1163
 msgid "Track width"
 msgstr "Yol Genişliği"
 
-#: sprintFont.py:1123 sprintFont.py:1146
+#: sprintFont.py:1142 sprintFont.py:1165
 msgid "Via diameter"
 msgstr "Via Çapı"
 
-#: sprintFont.py:1124 sprintFont.py:1148
+#: sprintFont.py:1143 sprintFont.py:1167
 msgid "Via drill"
 msgstr "Via Delik Çapı"
 
-#: sprintFont.py:1125 sprintFont.py:1150
+#: sprintFont.py:1144 sprintFont.py:1169
 msgid "Clearance"
 msgstr "Temizleme"
 
-#: sprintFont.py:1126 sprintFont.py:1152
+#: sprintFont.py:1145 sprintFont.py:1171
 msgid "Smd-Smd Clearance"
 msgstr "SMD-SMD Temizleme"
 
-#: sprintFont.py:1140
+#: sprintFont.py:1159
 #, python-brace-format
 msgid ""
 "\n"
@@ -411,48 +445,48 @@ msgstr ""
 "Lütfen '{}' parametresi için yeni bir değer girin\n"
 "Birim mm'dir\n"
 
-#: sprintFont.py:1142
+#: sprintFont.py:1161
 msgid "Edit parameter"
 msgstr "Parametreyi Düzenle"
 
-#: sprintFont.py:1155
+#: sprintFont.py:1174
 msgid "Value must be no less than 0.01"
 msgstr "Değer 0.01'den az olmamalıdır"
 
-#: sprintFont.py:1164
+#: sprintFont.py:1183
 msgid "DSN file is empty"
 msgstr "DSN Dosyası Boş"
 
-#: sprintFont.py:1230
+#: sprintFont.py:1249
 msgid "whole board"
 msgstr "Tüm Kart"
 
-#: sprintFont.py:1230
+#: sprintFont.py:1249
 msgid "partial"
 msgstr "Kısmi"
 
-#: sprintFont.py:1231
+#: sprintFont.py:1250
 #, python-brace-format
 msgid "  In [{}] : {}"
 msgstr "  [{}] içinde : {}"
 
-#: sprintFont.py:1233
+#: sprintFont.py:1252
 msgid "  Standalone mode"
 msgstr "  Bağımsız Mod"
 
-#: sprintFont.py:1245
+#: sprintFont.py:1264
 msgid "  Releases: "
 msgstr "  Sürümler: "
 
-#: sprintFont.py:1247
+#: sprintFont.py:1266
 msgid "  Report bugs: "
 msgstr "  Hata Raporları: "
 
-#: sprintFont.py:1290
+#: sprintFont.py:1309
 msgid "No components on the board"
 msgstr "Kartta Bileşen Yok"
 
-#: sprintFont.py:1297
+#: sprintFont.py:1316
 #, python-brace-format
 msgid ""
 "Error parsing input file:\n"
@@ -461,31 +495,31 @@ msgstr ""
 "Girdi Dosyasını Ayrıştırma Hatası:\n"
 "{}"
 
-#: sprintFont.py:1301
+#: sprintFont.py:1320
 msgid "Failed to parse input file"
 msgstr "Girdi Dosyası Ayrıştırılamadı"
 
-#: sprintFont.py:1340 sprintFont.py:1351
+#: sprintFont.py:1359 sprintFont.py:1370
 msgid "Please click the Adjust button first to match the trace length"
 msgstr "Lütfen önce İz uzunluğunu eşleştirmek için Ayarla düğmesine tıklayın"
 
-#: sprintFont.py:1373
+#: sprintFont.py:1392
 msgid "At least two traces must be selected"
 msgstr "En az iki iletken seçilmelidir"
 
-#: sprintFont.py:1488
+#: sprintFont.py:1507
 msgid "At least one override (Then) entry must be enabled."
 msgstr "En az bir Override (Then) girdisi etkin olmalıdır."
 
-#: sprintFont.py:1492
+#: sprintFont.py:1511
 msgid "Enable at least one search condition (If)."
 msgstr "En az bir arama koşulunu etkinleştirin (If)."
 
-#: sprintFont.py:1497
+#: sprintFont.py:1516
 msgid "No elements were modified."
 msgstr "Hiçbir eleman değiştirilmedi."
 
-#: sprintFont.py:1500
+#: sprintFont.py:1519
 #, python-brace-format
 msgid "Found and successfully modified {} element(s)."
 msgstr "{} öğe bulundu ve başarıyla değiştirildi."
@@ -614,18 +648,18 @@ msgid "Language"
 msgstr "Dil"
 
 #: app/settings_dialog.py:204
-msgid "Port"
-msgstr "Port"
-
-#: app/settings_dialog.py:205
-msgid "Start MCP Server"
-msgstr "MCP Sunucusunu Başlat"
-
-#: app/settings_dialog.py:206
 msgid "Note: Start the MCP server before the AI client"
 msgstr "Not: MCP sunucusunu AI istemcisinden önce başlatın"
 
-#: app/settings_dialog.py:374
+#: app/settings_dialog.py:205
+msgid "Port"
+msgstr "Port"
+
+#: app/settings_dialog.py:206
+msgid "Start MCP Server"
+msgstr "MCP Sunucusunu Başlat"
+
+#: app/settings_dialog.py:375
 msgid "No new version found"
 msgstr "Yeni sürüm bulunamadı"
 
@@ -633,21 +667,21 @@ msgstr "Yeni sürüm bulunamadı"
 msgid "The file contains no components."
 msgstr "Bu dosyada hiç bileşen yok."
 
-#: conversion/lceda_to_sprint.py:90
+#: conversion/lceda_to_sprint.py:91
 msgid "The ID is empty."
 msgstr "ID boş."
 
-#: conversion/lceda_to_sprint.py:117
+#: conversion/lceda_to_sprint.py:118
 #, python-brace-format
 msgid "open failed: {}, {}"
 msgstr "Açılmadı: {}, {}"
 
-#: conversion/lceda_to_sprint.py:120 conversion/lceda_to_sprint.py:187
-#: conversion/lceda_to_sprint.py:204
+#: conversion/lceda_to_sprint.py:121 conversion/lceda_to_sprint.py:217
+#: conversion/lceda_to_sprint.py:234
 msgid "The content is not a valid json format"
 msgstr "İçerik geçerli bir json formatında değil"
 
-#: conversion/lceda_to_sprint.py:204
+#: conversion/lceda_to_sprint.py:234
 #, python-brace-format
 msgid ""
 "Error from easyEDA:\n"
@@ -655,6 +689,49 @@ msgid ""
 msgstr ""
 "easyEDA'dan hata:\n"
 "{}"
+
+#: conversion/sprint_to_jlcpcb.py:181
+msgid "No SMT components with package found on the board."
+msgstr "Kartta paket içeren SMT bileşeni bulunamadı."
+
+#: conversion/sprint_to_jlcpcb.py:187
+#, python-brace-format
+msgid "Component(s) have Pick & Place enabled but Package is empty: {}"
+msgstr "Pick & Place etkinleştirilmiş ancak Paketi boş olan bileşen(ler): {}"
+
+#: conversion/sprint_to_jlcpcb.py:192
+#, python-brace-format
+msgid "{} SMT component(s) have an empty Designator."
+msgstr "{} SMT bileşeninin Tasarımcısı boş."
+
+#: conversion/sprint_to_jlcpcb.py:197
+#, python-brace-format
+msgid "Designators ending with '?' (unannotated components): {}"
+msgstr "'?' ile biten tasarımcılar (açıklamasız bileşenler): {}"
+
+#: conversion/sprint_to_jlcpcb.py:209
+#, python-brace-format
+msgid "Duplicate designators found: {}"
+msgstr "Yinelenen tasarımcılar bulundu: {}"
+
+#: conversion/sprint_to_jlcpcb.py:234
+#, python-brace-format
+msgid "Same component '{}' ({}) has different LCSC part numbers: {}"
+msgstr "Aynı '{}' ({}) bileşeni farklı LCSC parça numaralarına sahip: {}"
+
+#: conversion/sprint_to_jlcpcb.py:240
+#, python-brace-format
+msgid ""
+"Same component '{}' ({}) has inconsistent LCSC numbers: [{}] on {}, but "
+"missing on {}"
+msgstr ""
+"Aynı '{}' ({}) bileşeni tutarsız LCSC numaralarına sahip: {}, {} üzerinde "
+"var, ancak {} üzerinde eksik"
+
+#: conversion/sprint_to_jlcpcb.py:251
+#, python-brace-format
+msgid "LCSC part number '{}' is assigned to different components: {}"
+msgstr "LCSC parça numarası '{}' farklı bileşenlere atandı: {}"
 
 #: conversion/svg_to_polygon.py:136
 msgid "The svg contains no valid paths"
@@ -1091,31 +1168,39 @@ msgstr "Hedef"
 msgid " BulkEdit "
 msgstr " Toplu Düz."
 
-#: utils/version_check.py:158
+#: utils/version_check.py:141 utils/version_check.py:163
 msgid "New version found"
 msgstr "Yeni Sürüm Bulundu"
 
-#: utils/version_check.py:159
+#: utils/version_check.py:142 utils/version_check.py:168
+msgid "Later"
+msgstr "Sonra"
+
+#: utils/version_check.py:143 utils/version_check.py:167
+msgid "Skip this version"
+msgstr "Bu Sürümü Atla"
+
+#: utils/version_check.py:144 utils/version_check.py:166
+msgid "Download"
+msgstr "İndir"
+
+#: utils/version_check.py:145
+msgid "Lastest"
+msgstr "En son"
+
+#: utils/version_check.py:146
+msgid "Current"
+msgstr "Mevcut"
+
+#: utils/version_check.py:164
 #, python-brace-format
 msgid "Current version: v{}"
 msgstr "Mevcut Sürüm: v{}"
 
-#: utils/version_check.py:160
+#: utils/version_check.py:165
 #, python-brace-format
 msgid "Lastest version: v{}"
 msgstr "En Son Sürüm: v{}"
-
-#: utils/version_check.py:161
-msgid "Download"
-msgstr "İndir"
-
-#: utils/version_check.py:162
-msgid "Skip this version"
-msgstr "Bu Sürümü Atla"
-
-#: utils/version_check.py:163
-msgid "Later"
-msgstr "Sonra"
 
 #: utils/widget_right_click.py:30
 msgid " Cut"

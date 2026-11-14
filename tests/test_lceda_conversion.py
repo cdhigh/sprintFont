@@ -181,5 +181,53 @@ class TestLcedaConversion(unittest.TestCase):
         text = comp.elements[1]
         self.assertEqual(text.rotation, 90)
 
+    #测试微小半径圆弧(如C1538774的1脚标记)正常解析，不产生下溢异常或(0,0)伪图元
+    def testTinyArcPin1Circle(self):
+        p = LcComponent()
+        comp = SprintComponent()
+        # 对应 C1538774 line 48: ARC~1.1811~3~~M 3988.5377 3015.6747 A 0.5906 0.5906 0 1 0 3988.5477 3015.6747~~rep2~0
+        arcData = ['1.1811', '3', '', 'M 3988.5377 3015.6747 A 0.5906 0.5906 0 1 0 3988.5477 3015.6747', '', 'rep2', '0']
+        p.handleArc(arcData, comp)
+        self.assertEqual(len(comp.elements), 1)
+        arc = comp.elements[0]
+        self.assertTrue(arc.isValid())
+        self.assertAlmostEqual(arc.radius, 0.5906 / 3.937, delta=0.01)
+        self.assertAlmostEqual(arc.center[0], 3988.54 / 3.937, delta=0.5)
+        self.assertAlmostEqual(arc.center[1], 3015.67 / 3.937, delta=0.5)
+
+    #测试立创封装原点归一化到(0, 0)，避免导入Sprint后卡在画布右下角
+    def testComponentOriginNormalization(self):
+        p = LcComponent()
+        p.fpHead = {'x': 4000.0, 'y': 3000.0, 'c_para': {'package': 'QFN-40', 'pre': 'U'}}
+        p.packageName = 'QFN-40'
+        p.prefix = 'U'
+        # 4个对称分布在(4000, 3000)周围的PAD
+        p.fpShape = [
+            'PAD~RECT~3990~3000~10~5~1~~1~0~3985 2997.5 3995 2997.5 3995 3002.5 3985 3002.5~0~gge1~0~~Y~0~0~0.2~3990,3000',
+            'PAD~RECT~4010~3000~10~5~1~~2~0~4005 2997.5 4015 2997.5 4015 3002.5 4005 3002.5~0~gge2~0~~Y~0~0~0.2~4010,3000',
+            'PAD~RECT~4000~2990~5~10~1~~3~0~3997.5 2985 4002.5 2985 4002.5 2995 3997.5 2995~0~gge3~0~~Y~0~0~0.2~4000,2990',
+            'PAD~RECT~4000~3010~5~10~1~~4~0~3997.5 3005 4002.5 3005 4002.5 3015 3997.5 3015~0~gge4~0~~Y~0~0~0.2~4000,3010',
+        ]
+        textIo = p.createSprintTextIo(False)
+        self.assertIsNotNone(textIo)
+        self.assertEqual(len(textIo.elements), 1)
+        comp = textIo.elements[0]
+        # 归一化后，原点(4000, 3000)平移到了(0, 0)
+        # 验证元件几何中心位于 (0, 0) 附近
+        self.assertAlmostEqual((comp.xMin + comp.xMax) / 2.0, 0.0, delta=0.01)
+        self.assertAlmostEqual((comp.yMin + comp.yMax) / 2.0, 0.0, delta=0.01)
+        # 包围盒跨度应在物理尺寸内(约5-6mm)，而非1000mm
+        self.assertLess(comp.xMax - comp.xMin, 10.0)
+        self.assertLess(comp.yMax - comp.yMin, 10.0)
+
+        # 测试当fpHead缺失时，回退到焊盘几何中心
+        p2 = LcComponent()
+        p2.fpHead = None
+        p2.fpShape = p.fpShape
+        textIo2 = p2.createSprintTextIo(False)
+        comp2 = textIo2.elements[0]
+        self.assertAlmostEqual((comp2.xMin + comp2.xMax) / 2.0, 0.0, delta=0.01)
+        self.assertAlmostEqual((comp2.yMin + comp2.yMax) / 2.0, 0.0, delta=0.01)
+
 if __name__ == '__main__':
     unittest.main()

@@ -37,8 +37,8 @@ from app.pcb_enhancements import PcbEnhancements
 #注意：app.mcp_server不能在此导入(其依赖的http.server导入耗时约0.6s)，
 #已改为在MCP后台启动线程中延迟导入，见getMcpServer
 
-__Version__ = "1.11"
-__DATE__ = "20261013"
+__Version__ = "1.12"
+__DATE__ = "20261113"
 __AUTHOR__ = "cdhigh"
 
 #DEBUG_IN_FILE = r'G:/Downloads/Example1.txt'
@@ -400,9 +400,7 @@ class Application(Application_ui):
         self.supportedExportFormats = {_("Kicad PCB File"): "*.kicad_pcb", _("EasyEDA JSON File"): "*.json",
             _("OpenSCAD File"): "*.scad", _("Layered OpenSCAD File"): "*.scad", 
             _("SVG File"): "*.svg", _("DXF File"): "*.dxf",
-            _("JLCPCB SMT Files (BOM+CPL)"): "*.csv",
-            _("JLCPCB BOM File"): "*.csv",
-            _("JLCPCB CPL File"): "*.csv"}
+            _("JLCPCB SMT Files (BOM+CPL)"): "*.csv",}
         self.cmbExportFormatList = list(self.supportedExportFormats.keys())
         self.cmbExportFormat.config(values=self.cmbExportFormatList)
         self.cmbExportFormat.current(0)
@@ -931,13 +929,13 @@ class Application(Application_ui):
         elif outFmt == '*.dxf':
             generator = DXFGenerator(textIo, layers=layer)
         elif outFmt == '*.csv':
-            currFmt = self.cmbExportFormat.text()
-            if currFmt == _("JLCPCB BOM File"):
-                exportMode = 'bom'
-            elif currFmt == _("JLCPCB CPL File"):
-                exportMode = 'cpl'
-            else:
-                exportMode = 'both'
+            #currFmt = self.cmbExportFormat.text()
+            #if currFmt == _("JLCPCB BOM File"):
+            #    exportMode = 'bom'
+            #elif currFmt == _("JLCPCB CPL File"):
+            #    exportMode = 'cpl'
+            #else:
+            exportMode = 'both'
             generator = JlcpcbGenerator(textIo, pcbHeight=self.pcbHeight, mode=exportMode)
             errors, warnings = generator.validate()
             if errors:

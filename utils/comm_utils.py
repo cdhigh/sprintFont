@@ -211,47 +211,48 @@ def svgArcToCenterParam(x1, y1, rx, ry, phi, fA, fS, x2, y2):
     if ((rx == 0.0) or (ry == 0.0)): #非法参数
         raise Exception('rx and ry can not be 0')
 
-    s_phi = round(math.sin(phi), 4)
-    c_phi = round(math.cos(phi), 4)
-    hd_x = round((x1 - x2) / 2.0, 4) #half diff of x
-    hd_y = round((y1 - y2) / 2.0, 4) #half diff of y
-    hs_x = round((x1 + x2) / 2.0, 4) #half sum of x
-    hs_y = round((y1 + y2) / 2.0, 4) #half sum of y
+    s_phi = math.sin(phi)
+    c_phi = math.cos(phi)
+    hd_x = (x1 - x2) / 2.0 #half diff of x
+    hd_y = (y1 - y2) / 2.0 #half diff of y
+    hs_x = (x1 + x2) / 2.0 #half sum of x
+    hs_y = (y1 + y2) / 2.0 #half sum of y
 
     #F6.5.1
-    x1_ = round(c_phi * hd_x + s_phi * hd_y, 4)
-    y1_ = round(c_phi * hd_y - s_phi * hd_x, 4)
+    x1_ = c_phi * hd_x + s_phi * hd_y
+    y1_ = c_phi * hd_y - s_phi * hd_x
 
     #F.6.6 Correction of out-of-range radii
     #  Step 3: Ensure radii are large enough
-    _lambda = round((x1_ * x1_) / (rx * rx) + (y1_ * y1_) / (ry * ry), 4)
+    _lambda = (x1_ * x1_) / (rx * rx) + (y1_ * y1_) / (ry * ry)
     if (_lambda > 1):
-        rx = round(rx * math.sqrt(_lambda), 4)
-        ry = round(ry * math.sqrt(_lambda), 4)
+        rx = rx * math.sqrt(_lambda)
+        ry = ry * math.sqrt(_lambda)
 
-    rxry = round(rx * ry, 4)
-    rxy1_ = round(rx * y1_, 4)
-    ryx1_ = round(ry * x1_, 4)
-    sum_of_sq = round(rxy1_ * rxy1_ + ryx1_ * ryx1_, 4)  #sum of square
-    if (sum_of_sq == 0):
+    rxry = rx * ry
+    rxy1_ = rx * y1_
+    ryx1_ = ry * x1_
+    sum_of_sq = rxy1_ * rxy1_ + ryx1_ * ryx1_  #sum of square
+    if (sum_of_sq <= 1e-14):
         raise Exception('start point can not be same as end point')
     
-    coe = round(math.sqrt(abs((rxry * rxry - sum_of_sq) / sum_of_sq)), 4)
+    radicand = (rxry * rxry - sum_of_sq) / sum_of_sq
+    coe = math.sqrt(max(0.0, radicand))
     if (fA == fS):
         coe = -coe
 
     #F6.5.2
-    cx_ = round(coe * rxy1_ / ry, 4)
-    cy_ = round(-coe * ryx1_ / rx, 4)
+    cx_ = coe * rxy1_ / ry
+    cy_ = -coe * ryx1_ / rx
 
     #F6.5.3
     cx = round(c_phi * cx_ - s_phi * cy_ + hs_x, 4)
     cy = round(s_phi * cx_ + c_phi * cy_ + hs_y, 4)
 
-    xcr1 = round((x1_ - cx_) / rx, 4)
-    xcr2 = round((x1_ + cx_) / rx, 4)
-    ycr1 = round((y1_ - cy_) / ry, 4)
-    ycr2 = round((y1_ + cy_) / ry, 4)
+    xcr1 = (x1_ - cx_) / rx
+    xcr2 = (x1_ + cx_) / rx
+    ycr1 = (y1_ - cy_) / ry
+    ycr2 = (y1_ + cy_) / ry
 
     #F6.5.5
     startAngle = radian(1.0, 0.0, xcr1, ycr1)
@@ -306,7 +307,9 @@ def svgArcToCenterParam(x1, y1, rx, ry, phi, fA, fS, x2, y2):
 def radian(ux, uy, vx, vy):
     dot = ux * vx + uy * vy
     mod = math.sqrt((ux * ux + uy * uy) * (vx * vx + vy * vy ))
-    rad = math.acos(dot / mod)
+    if mod == 0.0:
+        return 0.0
+    rad = math.acos(max(-1.0, min(1.0, dot / mod)))
     if ((ux * vy - uy * vx) < 0.0):
         rad = -rad
     

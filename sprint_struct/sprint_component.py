@@ -171,116 +171,77 @@ class SprintComponent(SprintElement):
     #      以全部铜皮焊盘(PAD和SMDPAD)的外接矩形中心为准；无焊盘时自动回退为全图元；
     #      'all' 取全部图元外接矩形中心(Center Copper+Silk)；
     #      'silk' 仅取丝印图元外接矩形中心(Center Silkscreen，无丝印时回退为全图元)
-    #当元件存在旋转时，先将图元逆向旋转回未旋转局部姿态(0度)计算固有中心，
-    #再正向旋转恢复世界坐标，彻底消除旋转导致的AABB轴对齐投影漂移，与Sprint-Layout贴片中心对齐
-    #旋转角语义(实测验证)：BEGIN_COMPONENT的ROTATION=345为贴片机语义(顶面逆时针为正,345逆=顺15度)；
-    #焊盘ROTATION=1500(0.01度)为Text-IO图元语义(顺时针为正,与pointAfterRotated一致)，两者描述同一姿态：
-    #图元实际变换角 = 360 - pickRotation(顶面)。焊盘rotation是图元姿态的最可靠来源
+    #算法直接逆向提取自 Sprint-Layout 6.0 官方主程序 layout60.exe 中的元件中心计算函数 0x63bd2c：
+    #1. 取元件旋转角度 rot (优先取 pickRotation，无则由焊盘 rotation 换算)；
+    #2. 计算 rem = round(rot) % 90 (Delphi 运行时 _llmod 对 90 度取模)；
+    #3. 若 rem == 0 (0°, 90°, 180°, 270°)，直接计算图元轴对齐包围盒 (AABB) 中心；
+    #4. 若 rem != 0，先将图元绕原点 (0, 0) 旋转 -rem 度消除非 90° 倾斜；
+    #   计算旋转后图元的外接矩形中心 (midX, midY)；
+    #   再将中心点绕原点 (0, 0) 正向旋转 +rem 度恢复，与 Sprint-Layout 贴片数据导出 100% 保持 1:1 吻合。
     def centroid(self, mode='copper'):
-        figAngle = self.figRotation()
-        if figAngle:
-            from utils.comm_utils import pointAfterRotated
-            from .sprint_pad import PAD_FORM_SQUARE, PAD_FORM_OCTAGON
+        from utils.comm_utils import pointAfterRotated
+        from .sprint_pad import PAD_FORM_SQUARE, PAD_FORM_OCTAGON, SprintPad
 
-            if mode == 'copper':
-                elems = self.getPads()
-                if not elems:
-                    elems = self.elements
-            elif mode == 'silk':
-                elems = [e for e in self.elements if getattr(e, 'layerIdx', None) in (LAYER_S1, LAYER_S2)]
-                if not elems:
-                    elems = self.elements
-            else:
-                elems = self.elements
+        rot = getattr(self, 'pickRotation', None)
+        if rot is None:
+            for p in self.getPads():
+                r = getattr(p, 'rotation', 0) or 0
+                if r:
+                    rot = (360 - r) % 360
+                    break
+        rot = float(rot or 0)
+        rem = round(rot) % 90
 
-            if elems:
-                anchor = None
-                for e in elems:
-                    if isinstance(e, SprintPad):
-                        anchor = e.pos
-                        break
-                if anchor is None:
-                    first = elems[0]
-                    if hasattr(first, 'points') and first.points:
-                        anchor = first.points[0]
-                    elif hasattr(first, 'center'):
-                        anchor = first.center
-
-                if anchor is not None:
-                    uMin, uMax = float('inf'), float('-inf')
-                    vMin, vMax = float('inf'), float('-inf')
-
-                    for e in elems:
-                        if isinstance(e, SprintPad):
-                            ux, uy = pointAfterRotated(e.pos[0], e.pos[1], anchor[0], anchor[1], -figAngle)
-                            #焊盘在逆旋后局部姿态下的自身朝向偏差(焊盘rotation与元件图元角之差)
-                            delta = ((getattr(e, 'rotation', 0) or 0) - figAngle) % 360
-                            if e.padType == 'SMDPAD':
-                                if delta:
-                                    hw = (abs(e.sizeX * math.cos(math.radians(delta))) + abs(e.sizeY * math.sin(math.radians(delta)))) / 2
-                                    hh = (abs(e.sizeX * math.sin(math.radians(delta))) + abs(e.sizeY * math.cos(math.radians(delta)))) / 2
-                                else:
-                                    hw, hh = e.sizeX / 2, e.sizeY / 2
-                            else:
-                                #通孔焊盘外框与updateSelfBbox保持一致(圆/方/长圆统一按外接方框)
-                                #方/八角焊盘存在90度旋转对称，仅当元件姿态角与焊盘自身rotation不一致时才需旋转外框修正
-                                if delta and (e.form in (PAD_FORM_SQUARE, PAD_FORM_OCTAGON)):
-                                    hw = hh = e.size / 2 * (abs(math.cos(math.radians(delta))) + abs(math.sin(math.radians(delta))))
-                                else:
-                                    hw = hh = e.size / 2
-                            uMin = min(uMin, ux - hw)
-                            uMax = max(uMax, ux + hw)
-                            vMin = min(vMin, uy - hh)
-                            vMax = max(vMax, uy + hh)
-                        elif hasattr(e, 'points') and e.points:
-                            halfW = getattr(e, 'width', 0) / 2
-                            for pt in e.points:
-                                ux, uy = pointAfterRotated(pt[0], pt[1], anchor[0], anchor[1], -figAngle)
-                                uMin = min(uMin, ux - halfW)
-                                uMax = max(uMax, ux + halfW)
-                                vMin = min(vMin, uy - halfW)
-                                vMax = max(vMax, uy + halfW)
-                        elif hasattr(e, 'center'):
-                            halfW = getattr(e, 'width', 0) / 2
-                            r = getattr(e, 'radius', 0) + halfW
-                            ux, uy = pointAfterRotated(e.center[0], e.center[1], anchor[0], anchor[1], -figAngle)
-                            uMin = min(uMin, ux - r)
-                            uMax = max(uMax, ux + r)
-                            vMin = min(vMin, uy - r)
-                            vMax = max(vMax, uy + r)
-
-                    if (uMin != float('inf')) and (uMax != float('-inf')) and (vMin != float('inf')) and (vMax != float('-inf')):
-                        localCx = (uMin + uMax) / 2
-                        localCy = (vMin + vMax) / 2
-                        return pointAfterRotated(localCx, localCy, anchor[0], anchor[1], figAngle)
-
-        #未旋转 (figAngle == 0) 或无法逆旋时，执行常规外接矩形中心计算
         if mode == 'copper':
-            pads = self.getPads()
-            if pads:
-                for p in pads:
-                    if (p.xMin == float('inf')) or (p.xMax == float('-inf')):
-                        p.updateSelfBbox()
-                padXMin = min(p.xMin for p in pads)
-                padXMax = max(p.xMax for p in pads)
-                padYMin = min(p.yMin for p in pads)
-                padYMax = max(p.yMax for p in pads)
-                if (padXMin != float('inf')) and (padXMax != float('-inf')):
-                    return (padXMin + padXMax) / 2, (padYMin + padYMax) / 2
+            elems = self.getPads()
+            if not elems:
+                elems = self.elements
         elif mode == 'silk':
-            silkElems = [e for e in self.elements if getattr(e, 'layerIdx', None) in (LAYER_S1, LAYER_S2)]
-            if silkElems:
-                for e in silkElems:
-                    if (e.xMin == float('inf')) or (e.xMax == float('-inf')):
-                        e.updateSelfBbox()
-                silkXMin = min(e.xMin for e in silkElems)
-                silkXMax = max(e.xMax for e in silkElems)
-                silkYMin = min(e.yMin for e in silkElems)
-                silkYMax = max(e.yMax for e in silkElems)
-                if (silkXMin != float('inf')) and (silkXMax != float('-inf')):
-                    return (silkXMin + silkXMax) / 2, (silkYMin + silkYMax) / 2
-        self.updateSelfBbox()
-        return (self.xMin + self.xMax) / 2, (self.yMin + self.yMax) / 2
+            elems = [e for e in self.elements if getattr(e, 'layerIdx', None) in (LAYER_S1, LAYER_S2)]
+            if not elems:
+                elems = self.elements
+        else:
+            elems = self.elements
+
+        if not elems:
+            return (0.0, 0.0)
+
+        boxes = []
+        for e in elems:
+            if isinstance(e, SprintPad):
+                rx, ry = (e.pos[0], e.pos[1]) if rem == 0 else pointAfterRotated(e.pos[0], e.pos[1], 0.0, 0.0, -rem)
+                cur_rot = (getattr(e, 'rotation', 0) or 0) - rem
+                if e.padType == 'SMDPAD':
+                    rad = math.radians(cur_rot)
+                    hw = (abs(e.sizeX * math.cos(rad)) + abs(e.sizeY * math.sin(rad))) / 2.0
+                    hh = (abs(e.sizeX * math.sin(rad)) + abs(e.sizeY * math.cos(rad))) / 2.0
+                else:
+                    if e.form in (PAD_FORM_SQUARE, PAD_FORM_OCTAGON):
+                        rad = math.radians(cur_rot)
+                        hw = hh = (e.size / 2.0) * (abs(math.cos(rad)) + abs(math.sin(rad)))
+                    else:
+                        hw = hh = e.size / 2.0
+                boxes.append((rx - hw, ry - hh, rx + hw, ry + hh))
+            elif hasattr(e, 'points') and e.points:
+                hw = getattr(e, 'width', 0) / 2.0
+                for pt in e.points:
+                    rx, ry = (pt[0], pt[1]) if rem == 0 else pointAfterRotated(pt[0], pt[1], 0.0, 0.0, -rem)
+                    boxes.append((rx - hw, ry - hw, rx + hw, ry + hw))
+            elif hasattr(e, 'center'):
+                rx, ry = (e.center[0], e.center[1]) if rem == 0 else pointAfterRotated(e.center[0], e.center[1], 0.0, 0.0, -rem)
+                r = getattr(e, 'radius', 0) + getattr(e, 'width', 0) / 2.0
+                boxes.append((rx - r, ry - r, rx + r, ry + r))
+
+        xmin = min(b[0] for b in boxes)
+        ymin = min(b[1] for b in boxes)
+        xmax = max(b[2] for b in boxes)
+        ymax = max(b[3] for b in boxes)
+        midX = (xmin + xmax) / 2.0
+        midY = (ymin + ymax) / 2.0
+        
+        if rem == 0:
+            return midX, midY
+        return pointAfterRotated(midX, midY, 0.0, 0.0, rem)
         
     #获取特定板层的所有元素，返回一个列表
     def getAllElementsInLayer(self, layerIdx: int):
