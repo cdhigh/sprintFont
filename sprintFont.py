@@ -735,7 +735,10 @@ class Application(Application_ui):
         allExt = dict.fromkeys(self.supportedExportFormats.values()) #去重
         currFmt = self.cmbExportFormat.text()
         currExt = self.supportedExportFormats.get(currFmt, "*.*")
-        ret = filedialog.asksaveasfilename(filetypes=[
+        initialDir = getattr(self, 'lastExportDir', None) or os.path.expanduser('~/Desktop')
+        if not os.path.isdir(initialDir):
+            initialDir = os.path.expanduser('~')
+        ret = filedialog.asksaveasfilename(initialdir=initialDir, filetypes=[
             (currFmt, currExt),
             (_("All supported files"), ";".join(allExt)),
             (_("All files"), "*.*")
@@ -751,6 +754,7 @@ class Application(Application_ui):
             else: #自动添加后缀名
                 ret += self.supportedExportFormats.get(self.cmbExportFormat.text(), "").replace("*", "")
 
+            self.lastExportDir = os.path.dirname(os.path.abspath(ret))
             self.txtExportFile.setText(ret)
 
     #选择一个SVG文件
@@ -912,6 +916,23 @@ class Application(Application_ui):
             showwarning(_('info'), _('Cannot detect export type. Please add a file extension'))
             return
 
+        #如果输入的是相对路径/纯文件名，补全为默认保存目录(上次导出目录或桌面)
+        if not os.path.isabs(outFileName):
+            saveDir = getattr(self, 'lastExportDir', None)
+            if not saveDir or not os.path.isdir(saveDir):
+                if self.inFileName and os.path.isfile(self.inFileName):
+                    candidateDir = os.path.dirname(os.path.abspath(self.inFileName))
+                    if 'temp' not in candidateDir.lower():
+                        saveDir = candidateDir
+            if not saveDir or not os.path.isdir(saveDir):
+                saveDir = os.path.expanduser('~/Desktop')
+                if not os.path.isdir(saveDir):
+                    saveDir = os.path.expanduser('~')
+            outFileName = os.path.normpath(os.path.join(saveDir, outFileName))
+            self.txtExportFile.setText(outFileName)
+
+        self.lastExportDir = os.path.dirname(os.path.abspath(outFileName))
+
         textIo = self.createTextIoFromInFile()
         if not textIo:
             return False
@@ -929,12 +950,13 @@ class Application(Application_ui):
         elif outFmt == '*.dxf':
             generator = DXFGenerator(textIo, layers=layer)
         elif outFmt == '*.csv':
-            #currFmt = self.cmbExportFormat.text()
-            #if currFmt == _("JLCPCB BOM File"):
-            #    exportMode = 'bom'
-            #elif currFmt == _("JLCPCB CPL File"):
-            #    exportMode = 'cpl'
-            #else:
+            #导出JLCPCB SMT文件时，如果Sprint-Layout中处于部分选中状态，提示用户
+            if not self.pcbAll:
+                compCount = len([e for e in getattr(textIo, 'elements', []) if isinstance(e, SprintComponent)])
+                msg = _("Notice: Only the selected elements ({}) are being exported, not the whole board.\n\nTo export the whole board, please deselect all elements in Sprint-Layout before launching the plugin.\n\nDo you want to continue with only the selected elements?").format(compCount)
+                if not askyesno(_("warning"), msg):
+                    return
+
             exportMode = 'both'
             generator = JlcpcbGenerator(textIo, pcbHeight=self.pcbHeight, mode=exportMode)
             errors, warnings = generator.validate()
@@ -949,6 +971,23 @@ class Application(Application_ui):
             showwarning(_('info'), _('Cannot detect export type. Please add a file extension'))
             return
 
+        #检查目标文件是否已存在，提示覆盖警告
+        targetFiles = [outFileName]
+        if outFmt == '*.csv':
+            rootName, ext = os.path.splitext(outFileName)
+            lowerRoot = rootName.lower()
+            if lowerRoot.endswith('_bom') or lowerRoot.endswith('_cpl'):
+                base = rootName[:-4]
+            else:
+                base = rootName
+            targetFiles = [f"{base}_BOM.csv", f"{base}_CPL.csv"]
+
+        existingFiles = [f for f in targetFiles if os.path.isfile(f)]
+        if existingFiles:
+            msg = _("The following file(s) already exist:\n\n{}\n\nDo you want to overwrite?").format("\n".join(existingFiles))
+            if not askyesno(_("warning"), msg):
+                return
+
         try:
             errStr = generator.generate(outFileName)
         except Exception as e:
@@ -957,7 +996,8 @@ class Application(Application_ui):
         if errStr:
             showwarning(_('info'), _('Failed to save file.\n{}').format(errStr))
         else:
-            showinfo(_("info"), _("Export file successfully"))
+            savedMsg = "\n".join(targetFiles) if (outFmt == '*.csv') else outFileName
+            showinfo(_("info"), _("Export file successfully:\n\n{}").format(savedMsg))
     
     #转换SVG结果保存为单独一个文本文件
     def lblSaveAsSvg_Button_1(self, event):

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-13 22:47-0300\n"
+"POT-Creation-Date: 2026-11-14 09:47-0300\n"
 "PO-Revision-Date: 2024-12-23 22:42-0300\n"
 "Last-Translator: \n"
 "Language: zh_CN\n"
@@ -106,7 +106,7 @@ msgstr "力创 JSON 文件"
 msgid "OpenSCAD File"
 msgstr "OpenSCAD 文件"
 
-#: sprintFont.py:401 sprintFont.py:925
+#: sprintFont.py:401 sprintFont.py:946
 msgid "Layered OpenSCAD File"
 msgstr "分层 OpenSCAD 文件"
 
@@ -237,16 +237,16 @@ msgstr "垂直矩形直角"
 #: app/pcb_enhancements.py:53 app/pcb_enhancements.py:203
 #: app/pcb_enhancements.py:221 app/pcb_enhancements.py:224
 #: app/pcb_enhancements.py:242 app/settings_dialog.py:375 sprintFont.py:595
-#: sprintFont.py:622 sprintFont.py:682 sprintFont.py:717 sprintFont.py:829
-#: sprintFont.py:848 sprintFont.py:850 sprintFont.py:884 sprintFont.py:887
-#: sprintFont.py:889 sprintFont.py:909 sprintFont.py:912 sprintFont.py:942
-#: sprintFont.py:949 sprintFont.py:958 sprintFont.py:960 sprintFont.py:980
-#: sprintFont.py:988 sprintFont.py:993 sprintFont.py:1006 sprintFont.py:1010
-#: sprintFont.py:1022 sprintFont.py:1031 sprintFont.py:1102 sprintFont.py:1174
-#: sprintFont.py:1183 sprintFont.py:1233 sprintFont.py:1241 sprintFont.py:1305
-#: sprintFont.py:1309 sprintFont.py:1316 sprintFont.py:1320 sprintFont.py:1359
-#: sprintFont.py:1370 sprintFont.py:1392 sprintFont.py:1507 sprintFont.py:1511
-#: sprintFont.py:1516 sprintFont.py:1519 sprint_struct/wire_pair_tuner.py:92
+#: sprintFont.py:622 sprintFont.py:682 sprintFont.py:717 sprintFont.py:833
+#: sprintFont.py:852 sprintFont.py:854 sprintFont.py:888 sprintFont.py:891
+#: sprintFont.py:893 sprintFont.py:913 sprintFont.py:916 sprintFont.py:964
+#: sprintFont.py:971 sprintFont.py:997 sprintFont.py:1000 sprintFont.py:1020
+#: sprintFont.py:1028 sprintFont.py:1033 sprintFont.py:1046 sprintFont.py:1050
+#: sprintFont.py:1062 sprintFont.py:1071 sprintFont.py:1142 sprintFont.py:1214
+#: sprintFont.py:1223 sprintFont.py:1273 sprintFont.py:1281 sprintFont.py:1345
+#: sprintFont.py:1349 sprintFont.py:1356 sprintFont.py:1360 sprintFont.py:1399
+#: sprintFont.py:1410 sprintFont.py:1432 sprintFont.py:1547 sprintFont.py:1551
+#: sprintFont.py:1556 sprintFont.py:1559 sprint_struct/wire_pair_tuner.py:92
 msgid "info"
 msgstr "信息"
 
@@ -283,36 +283,36 @@ msgstr "Kicad封装文件"
 msgid "easyEDA footprint"
 msgstr "力创封装文件"
 
-#: sprintFont.py:729 sprintFont.py:741 sprintFont.py:758 sprintFont.py:764
-#: sprintFont.py:773 sprintFont.py:1094
+#: sprintFont.py:729 sprintFont.py:744 sprintFont.py:762 sprintFont.py:768
+#: sprintFont.py:777 sprintFont.py:1134
 msgid "All files"
 msgstr "所有文件"
 
-#: sprintFont.py:740
+#: sprintFont.py:743
 msgid "All supported files"
 msgstr "所有支持的文件"
 
-#: sprintFont.py:758
+#: sprintFont.py:762
 msgid "SVG files"
 msgstr "SVG 文件"
 
-#: sprintFont.py:764
+#: sprintFont.py:768
 msgid "Specctra DSN files"
 msgstr "自动布线DSN文件"
 
-#: sprintFont.py:773
+#: sprintFont.py:777
 msgid "Specctra session files"
 msgstr "自动布线session文件"
 
-#: sprintFont.py:829
+#: sprintFont.py:833
 msgid "Text is empty"
 msgstr "文本为空"
 
-#: sprintFont.py:848
+#: sprintFont.py:852
 msgid "Failed to generate text"
 msgstr "创建文本失败"
 
-#: sprintFont.py:887
+#: sprintFont.py:891
 msgid ""
 "Failed to parse content\n"
 "Maybe Id error or Internet disconnected?"
@@ -320,19 +320,35 @@ msgstr ""
 "分析内容错误：\n"
 "可能是ID错误或网络不通？"
 
-#: sprintFont.py:889
+#: sprintFont.py:893
 msgid "Failed to parse file content"
 msgstr "分析文件内容错误"
 
-#: sprintFont.py:909 sprintFont.py:980 sprintFont.py:1022
+#: sprintFont.py:913 sprintFont.py:1020 sprintFont.py:1062
 msgid "Input is empty"
 msgstr "输入为空"
 
-#: sprintFont.py:912 sprintFont.py:949
+#: sprintFont.py:916 sprintFont.py:971
 msgid "Cannot detect export type. Please add a file extension"
 msgstr "无法判断输出类型, 请添加文件后缀名"
 
-#: sprintFont.py:942
+#: sprintFont.py:956
+#, python-brace-format
+msgid ""
+"Notice: Only the selected elements ({}) are being exported, not the whole"
+" board.\n"
+"\n"
+"To export the whole board, please deselect all elements in Sprint-Layout "
+"before launching the plugin.\n"
+"\n"
+"Do you want to continue with only the selected elements?"
+msgstr ""
+
+#: sprintFont.py:957 sprintFont.py:968 sprintFont.py:988
+msgid "warning"
+msgstr "警告"
+
+#: sprintFont.py:964
 msgid ""
 "Cannot export JLCPCB SMT files due to errors:\n"
 "\n"
@@ -340,7 +356,7 @@ msgstr ""
 "存在以下错误，无法导出嘉立创 SMT 文件：\n"
 "\n"
 
-#: sprintFont.py:945
+#: sprintFont.py:967
 msgid ""
 "Found possible input mistakes:\n"
 "\n"
@@ -348,7 +364,7 @@ msgstr ""
 "检测到可能存在输入错误：\n"
 "\n"
 
-#: sprintFont.py:945
+#: sprintFont.py:967
 msgid ""
 "\n"
 "\n"
@@ -358,11 +374,12 @@ msgstr ""
 "\n"
 "是否仍要继续导出？"
 
-#: sprintFont.py:946
-msgid "warning"
-msgstr "警告"
+#: sprintFont.py:987
+#, python-brace-format
+msgid "The following file(s) already exist:\n\n{}\n\nDo you want to overwrite?"
+msgstr "文件已经存在:\n\n{}\n\n希望覆盖吗?"
 
-#: sprintFont.py:958 sprintFont.py:1102
+#: sprintFont.py:997 sprintFont.py:1142
 #, python-brace-format
 msgid ""
 "Failed to save file.\n"
@@ -371,20 +388,20 @@ msgstr ""
 "保存文件失败\n"
 "{}"
 
-#: sprintFont.py:960
-msgid "Export file successfully"
-msgstr "导出文件成功"
+#: sprintFont.py:1000
+msgid "Export file successfully:\n\n{}"
+msgstr "导出文件成功:\n\n{}"
 
 #: app/autorouter_handler.py:26 app/autorouter_handler.py:58
-#: app/footprint_svg_handler.py:54 sprintFont.py:993 sprintFont.py:1233
+#: app/footprint_svg_handler.py:54 sprintFont.py:1033 sprintFont.py:1273
 msgid "The file format is not supported"
 msgstr "此文件格式暂不支持"
 
-#: sprintFont.py:1010
+#: sprintFont.py:1050
 msgid "Convert svg image failed"
 msgstr "转换SVG图像失败"
 
-#: sprintFont.py:1031
+#: sprintFont.py:1071
 #, python-brace-format
 msgid ""
 "File does not exist\n"
@@ -393,47 +410,47 @@ msgstr ""
 "文件不存在\n"
 "{}"
 
-#: sprintFont.py:1094
+#: sprintFont.py:1134
 msgid "Save to a text file"
 msgstr "保存为一个文本文件"
 
-#: sprintFont.py:1094
+#: sprintFont.py:1134
 msgid "Text files"
 msgstr "文本文件"
 
-#: sprintFont.py:1130
+#: sprintFont.py:1170
 msgid "  New version found, double-click to show details"
 msgstr "  发现新版本，双击显示详情"
 
-#: sprintFont.py:1138
+#: sprintFont.py:1178
 msgid "Item"
 msgstr "项目"
 
-#: sprintFont.py:1139
+#: sprintFont.py:1179
 msgid "Value"
 msgstr "数值"
 
-#: sprintFont.py:1141 sprintFont.py:1163
+#: sprintFont.py:1181 sprintFont.py:1203
 msgid "Track width"
 msgstr "走线宽度"
 
-#: sprintFont.py:1142 sprintFont.py:1165
+#: sprintFont.py:1182 sprintFont.py:1205
 msgid "Via diameter"
 msgstr "过孔外径"
 
-#: sprintFont.py:1143 sprintFont.py:1167
+#: sprintFont.py:1183 sprintFont.py:1207
 msgid "Via drill"
 msgstr "过孔内径"
 
-#: sprintFont.py:1144 sprintFont.py:1169
+#: sprintFont.py:1184 sprintFont.py:1209
 msgid "Clearance"
 msgstr "最小走线间隙"
 
-#: sprintFont.py:1145 sprintFont.py:1171
+#: sprintFont.py:1185 sprintFont.py:1211
 msgid "Smd-Smd Clearance"
 msgstr "最小贴片到贴片间隙"
 
-#: sprintFont.py:1159
+#: sprintFont.py:1199
 #, python-brace-format
 msgid ""
 "\n"
@@ -444,48 +461,48 @@ msgstr ""
 "请输入一个新的“{}”配置值\n"
 "单位为毫米\n"
 
-#: sprintFont.py:1161
+#: sprintFont.py:1201
 msgid "Edit parameter"
 msgstr "修改参数"
 
-#: sprintFont.py:1174
+#: sprintFont.py:1214
 msgid "Value must be no less than 0.01"
 msgstr "数值不能小于 0.01"
 
-#: sprintFont.py:1183
+#: sprintFont.py:1223
 msgid "DSN file is empty"
 msgstr "DSN文件为空"
 
-#: sprintFont.py:1249
+#: sprintFont.py:1289
 msgid "whole board"
 msgstr "整板"
 
-#: sprintFont.py:1249
+#: sprintFont.py:1289
 msgid "partial"
 msgstr "部分"
 
-#: sprintFont.py:1250
+#: sprintFont.py:1290
 #, python-brace-format
 msgid "  In [{}] : {}"
 msgstr "  输入 [{}]：{}"
 
-#: sprintFont.py:1252
+#: sprintFont.py:1292
 msgid "  Standalone mode"
 msgstr "  单独执行模式"
 
-#: sprintFont.py:1264
+#: sprintFont.py:1304
 msgid "  Releases: "
 msgstr "  版本库： "
 
-#: sprintFont.py:1266
+#: sprintFont.py:1306
 msgid "  Report bugs: "
 msgstr "  报告Bug： "
 
-#: sprintFont.py:1309
+#: sprintFont.py:1349
 msgid "No components on the board"
 msgstr "电路板上没有元件"
 
-#: sprintFont.py:1316
+#: sprintFont.py:1356
 #, python-brace-format
 msgid ""
 "Error parsing input file:\n"
@@ -494,31 +511,31 @@ msgstr ""
 "分析输入文件时出错:\n"
 "{}"
 
-#: sprintFont.py:1320
+#: sprintFont.py:1360
 msgid "Failed to parse input file"
 msgstr "分析输入文件失败"
 
-#: sprintFont.py:1359 sprintFont.py:1370
+#: sprintFont.py:1399 sprintFont.py:1410
 msgid "Please click the Adjust button first to match the trace length"
 msgstr "请先点击调整按钮进行导线长度匹配"
 
-#: sprintFont.py:1392
+#: sprintFont.py:1432
 msgid "At least two traces must be selected"
 msgstr "至少要选择两根导线"
 
-#: sprintFont.py:1507
+#: sprintFont.py:1547
 msgid "At least one override (Then) entry must be enabled."
 msgstr "至少需要一个 修改(Then) 条目生效."
 
-#: sprintFont.py:1511
+#: sprintFont.py:1551
 msgid "Enable at least one search condition (If)."
 msgstr "至少需要启用一个查找条件 (If)."
 
-#: sprintFont.py:1516
+#: sprintFont.py:1556
 msgid "No elements were modified."
 msgstr "没有修改任何元素。"
 
-#: sprintFont.py:1519
+#: sprintFont.py:1559
 #, python-brace-format
 msgid "Found and successfully modified {} element(s)."
 msgstr "找到并成功修改 {} 个元素."
@@ -689,43 +706,47 @@ msgstr ""
 "来自立创的错误信息：\n"
 "{}"
 
-#: conversion/sprint_to_jlcpcb.py:181
+#: conversion/sprint_to_jlcpcb.py:193
 msgid "No SMT components with package found on the board."
 msgstr "板上未找到设置了封装的 SMT 贴片元件。"
 
-#: conversion/sprint_to_jlcpcb.py:187
-#, python-brace-format
-msgid "Component(s) have Pick & Place enabled but Package is empty: {}"
-msgstr "以下元件开启了贴片但封装名称为空: {}"
+#: conversion/sprint_to_jlcpcb.py:199
+msgid "Component(s) have LCSC Part # but Pick & Place is disabled: {}"
+msgstr "元件包含LCSC料号，但未启用贴片(Pick & Place)：{}"
 
-#: conversion/sprint_to_jlcpcb.py:192
+#: conversion/sprint_to_jlcpcb.py:203
+#, python-brace-format
+msgid "Component(s) to be exported have empty Package: {}"
+msgstr "元件的封装名为空: {}"
+
+#: conversion/sprint_to_jlcpcb.py:208
 #, python-brace-format
 msgid "{} SMT component(s) have an empty Designator."
 msgstr "{} 个 SMT 元件的位号 (Designator) 为空。"
 
-#: conversion/sprint_to_jlcpcb.py:197
+#: conversion/sprint_to_jlcpcb.py:213
 #, python-brace-format
 msgid "Designators ending with '?' (unannotated components): {}"
 msgstr "存在以问号结尾的未分配位号: {}"
 
-#: conversion/sprint_to_jlcpcb.py:209
+#: conversion/sprint_to_jlcpcb.py:225
 #, python-brace-format
 msgid "Duplicate designators found: {}"
 msgstr "存在重复的位号: {}"
 
-#: conversion/sprint_to_jlcpcb.py:234
+#: conversion/sprint_to_jlcpcb.py:262
 #, python-brace-format
 msgid "Same component '{}' ({}) has different LCSC part numbers: {}"
 msgstr "相同规格器件 '{}' ({}) 存在不同的立创料号: {}"
 
-#: conversion/sprint_to_jlcpcb.py:240
+#: conversion/sprint_to_jlcpcb.py:268
 #, python-brace-format
 msgid ""
 "Same component '{}' ({}) has inconsistent LCSC numbers: [{}] on {}, but "
 "missing on {}"
 msgstr "相同规格器件 '{}' ({}) 料号填写不一致: [{}] 赋给了 {}, 但未赋给 {}"
 
-#: conversion/sprint_to_jlcpcb.py:251
+#: conversion/sprint_to_jlcpcb.py:279
 #, python-brace-format
 msgid "LCSC part number '{}' is assigned to different components: {}"
 msgstr "立创料号 '{}' 被赋给了不同规格的器件: {}"

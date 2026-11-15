@@ -674,5 +674,93 @@ class TestJlcpcbExport(unittest.TestCase):
             self.assertEqual(reader[0], ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
             self.assertEqual(reader[1], ['R1', '15', '30', 'Top', '0'])
 
+    #测试：立创LCSC料号必须为C后跟至少3位数字(如C999)，避免误识别C1/C2等电容位号，支持首尾空格裁剪
+    def testLcscExtractionMin3Digits(self):
+        c = SprintComponent()
+        c.idText.text = 'C1'
+        c.package = '0805'
+
+        # C1/C2/C99 应被忽略，不能当作LCSC料号
+        c.comment = 'C1'
+        _, _, lcsc = JlcpcbGenerator.extractPartInfo(c)
+        self.assertEqual(lcsc, '')
+
+        c.comment = 'C12'
+        _, _, lcsc = JlcpcbGenerator.extractPartInfo(c)
+        self.assertEqual(lcsc, '')
+
+        c.comment = 'C99'
+        _, _, lcsc = JlcpcbGenerator.extractPartInfo(c)
+        self.assertEqual(lcsc, '')
+
+        # C999 / C25804 / 带首尾空格与小写 均应正常提取
+        c.comment = 'C999'
+        _, _, lcsc = JlcpcbGenerator.extractPartInfo(c)
+        self.assertEqual(lcsc, 'C999')
+
+        c.comment = '  c25804  '
+        _, _, lcsc = JlcpcbGenerator.extractPartInfo(c)
+        self.assertEqual(lcsc, 'C25804')
+
+        # 包含其他文本如 "10k C25804" 也能正确识别
+        c.comment = '10k C25804'
+        commentCol, _, lcsc = JlcpcbGenerator.extractPartInfo(c)
+        self.assertEqual(lcsc, 'C25804')
+        self.assertEqual(commentCol, '10k')
+
+    #测试：存在LCSC料号时以此分离待导出元件，非导出元件(即使有贴片标记或空封装)被静默忽略；
+    #待导出元件必须开启贴片(usePickplace != False)，否则校验抛致命错误
+    def testLcscSeparationAndPickplaceValidation(self):
+        textIo = SprintTextIO(100.0, 100.0)
+        p = SprintPad(padType='SMDPAD', layerIdx=LAYER_C1)
+        p.pos = (10, 10)
+
+        # 1. 待导出元件：有LCSC料号且贴片开启
+        r1 = SprintComponent()
+        r1.idText.text = 'R1'
+        r1.valueText.text = '10k'
+        r1.package = '0805'
+        r1.comment = 'C25804'
+        r1.add(p)
+        textIo.add(r1)
+
+        # 2. 非导出元件：插插件/接插件，无LCSC料号，但Sprint库默认开启了贴片(usePickplace=True)
+        j1 = SprintComponent()
+        j1.idText.text = 'J1'
+        j1.package = 'HDR-1x4'
+        j1.comment = ''
+        j1.usePickplace = True
+        j1.add(p)
+        textIo.add(j1)
+
+        # 3. 非导出元件：Logo/板框宏，无LCSC料号，package为空但usePickplace=True (不能报空封装错误)
+        logo = SprintComponent()
+        logo.idText.text = 'LOGO1'
+        logo.package = ''
+        logo.usePickplace = True
+        logo.add(p)
+        textIo.add(logo)
+
+        gen = JlcpcbGenerator(textIo, pcbHeight=100.0)
+        # 仅R1作为待导出元件
+        comps = gen.getComponents()
+        self.assertEqual(len(comps), 1)
+        self.assertEqual(comps[0].compName, 'R1')
+
+        # 校验不应报告LOGO1空封装或J1无料号的错误
+        errors, _ = gen.validate()
+        self.assertEqual(len(errors), 0)
+
+        # 4. 若待导出元件被禁用了贴片 (usePickplace=False)，校验必须报错
+        r1.usePickplace = False
+        errors2, _ = gen.validate()
+        self.assertTrue(any('Pick & Place is disabled' in e for e in errors2))
+
+        # 5. 若待导出元件封装为空，校验必须报错
+        r1.usePickplace = True
+        r1.package = ''
+        errors3, _ = gen.validate()
+        self.assertTrue(any('empty Package' in e for e in errors3))
+
 if __name__ == '__main__':
     unittest.main()

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-13 22:47-0300\n"
+"POT-Creation-Date: 2026-11-14 09:47-0300\n"
 "PO-Revision-Date: 2024-12-23 22:42-0300\n"
 "Last-Translator: \n"
 "Language-Team: sprintFont <LL@li.org>\n"
@@ -106,7 +106,7 @@ msgstr "EasyEDA-JSON-Datei"
 msgid "OpenSCAD File"
 msgstr "OpenSCAD-Datei"
 
-#: sprintFont.py:401 sprintFont.py:925
+#: sprintFont.py:401 sprintFont.py:946
 msgid "Layered OpenSCAD File"
 msgstr "Ebenen-OpenSCAD-Datei"
 
@@ -237,16 +237,16 @@ msgstr "Rechteck, vertikal"
 #: app/pcb_enhancements.py:53 app/pcb_enhancements.py:203
 #: app/pcb_enhancements.py:221 app/pcb_enhancements.py:224
 #: app/pcb_enhancements.py:242 app/settings_dialog.py:375 sprintFont.py:595
-#: sprintFont.py:622 sprintFont.py:682 sprintFont.py:717 sprintFont.py:829
-#: sprintFont.py:848 sprintFont.py:850 sprintFont.py:884 sprintFont.py:887
-#: sprintFont.py:889 sprintFont.py:909 sprintFont.py:912 sprintFont.py:942
-#: sprintFont.py:949 sprintFont.py:958 sprintFont.py:960 sprintFont.py:980
-#: sprintFont.py:988 sprintFont.py:993 sprintFont.py:1006 sprintFont.py:1010
-#: sprintFont.py:1022 sprintFont.py:1031 sprintFont.py:1102 sprintFont.py:1174
-#: sprintFont.py:1183 sprintFont.py:1233 sprintFont.py:1241 sprintFont.py:1305
-#: sprintFont.py:1309 sprintFont.py:1316 sprintFont.py:1320 sprintFont.py:1359
-#: sprintFont.py:1370 sprintFont.py:1392 sprintFont.py:1507 sprintFont.py:1511
-#: sprintFont.py:1516 sprintFont.py:1519 sprint_struct/wire_pair_tuner.py:92
+#: sprintFont.py:622 sprintFont.py:682 sprintFont.py:717 sprintFont.py:833
+#: sprintFont.py:852 sprintFont.py:854 sprintFont.py:888 sprintFont.py:891
+#: sprintFont.py:893 sprintFont.py:913 sprintFont.py:916 sprintFont.py:964
+#: sprintFont.py:971 sprintFont.py:997 sprintFont.py:1000 sprintFont.py:1020
+#: sprintFont.py:1028 sprintFont.py:1033 sprintFont.py:1046 sprintFont.py:1050
+#: sprintFont.py:1062 sprintFont.py:1071 sprintFont.py:1142 sprintFont.py:1214
+#: sprintFont.py:1223 sprintFont.py:1273 sprintFont.py:1281 sprintFont.py:1345
+#: sprintFont.py:1349 sprintFont.py:1356 sprintFont.py:1360 sprintFont.py:1399
+#: sprintFont.py:1410 sprintFont.py:1432 sprintFont.py:1547 sprintFont.py:1551
+#: sprintFont.py:1556 sprintFont.py:1559 sprint_struct/wire_pair_tuner.py:92
 msgid "info"
 msgstr "Informationen"
 
@@ -284,36 +284,36 @@ msgstr "Kicad-Footprint-Datei"
 msgid "easyEDA footprint"
 msgstr "EasyEDA-Footprint-Datei"
 
-#: sprintFont.py:729 sprintFont.py:741 sprintFont.py:758 sprintFont.py:764
-#: sprintFont.py:773 sprintFont.py:1094
+#: sprintFont.py:729 sprintFont.py:744 sprintFont.py:762 sprintFont.py:768
+#: sprintFont.py:777 sprintFont.py:1134
 msgid "All files"
 msgstr "Alle Dateien"
 
-#: sprintFont.py:740
+#: sprintFont.py:743
 msgid "All supported files"
 msgstr "Alle unterstützten Dateien"
 
-#: sprintFont.py:758
+#: sprintFont.py:762
 msgid "SVG files"
 msgstr "SVG-Vektorbilder"
 
-#: sprintFont.py:764
+#: sprintFont.py:768
 msgid "Specctra DSN files"
 msgstr "Specctra-DSN-Dateien"
 
-#: sprintFont.py:773
+#: sprintFont.py:777
 msgid "Specctra session files"
 msgstr "Specctra-Sitzungsdateien"
 
-#: sprintFont.py:829
+#: sprintFont.py:833
 msgid "Text is empty"
 msgstr "Text ist leer"
 
-#: sprintFont.py:848
+#: sprintFont.py:852
 msgid "Failed to generate text"
 msgstr "Text konnte nicht erstellt werden"
 
-#: sprintFont.py:887
+#: sprintFont.py:891
 msgid ""
 "Failed to parse content\n"
 "Maybe Id error or Internet disconnected?"
@@ -321,21 +321,40 @@ msgstr ""
 "Fehler beim Analysieren des Inhalts\n"
 "Vielleicht ID-Fehler oder Internetverbindung unterbrochen?"
 
-#: sprintFont.py:889
+#: sprintFont.py:893
 msgid "Failed to parse file content"
 msgstr "Fehler beim Analysieren des Dateiinhalts"
 
-#: sprintFont.py:909 sprintFont.py:980 sprintFont.py:1022
+#: sprintFont.py:913 sprintFont.py:1020 sprintFont.py:1062
 msgid "Input is empty"
 msgstr "Eingabe ist leer"
 
-#: sprintFont.py:912 sprintFont.py:949
+#: sprintFont.py:916 sprintFont.py:971
 msgid "Cannot detect export type. Please add a file extension"
 msgstr ""
 "Exporttyp konnte nicht erkannt werden. Bitte eine Dateierweiterung "
 "hinzufügen."
 
-#: sprintFont.py:942
+#: sprintFont.py:956
+#, python-brace-format
+msgid ""
+"Notice: Only the selected elements ({}) are being exported, not the whole board.\n"
+"\n"
+"To export the whole board, please deselect all elements in Sprint-Layout before launching the plugin.\n"
+"\n"
+"Do you want to continue with only the selected elements?"
+msgstr ""
+"Hinweis: Es werden nur die ausgewählten Elemente ({}) exportiert, nicht das gesamte Board.\n"
+"\n"
+"Um das gesamte Board zu exportieren, heben Sie bitte vor dem Start des Plugins die Auswahl aller Elemente in Sprint-Layout auf.\n"
+"\n"
+"Möchten Sie mit nur den ausgewählten Elementen fortfahren?"
+
+#: sprintFont.py:957 sprintFont.py:968 sprintFont.py:988
+msgid "warning"
+msgstr "Warnung"
+
+#: sprintFont.py:964
 msgid ""
 "Cannot export JLCPCB SMT files due to errors:\n"
 "\n"
@@ -343,7 +362,7 @@ msgstr ""
 "JLCPCB SMT-Dateien können aufgrund von Fehlern nicht exportiert werden:\n"
 "\n"
 
-#: sprintFont.py:945
+#: sprintFont.py:967
 msgid ""
 "Found possible input mistakes:\n"
 "\n"
@@ -351,7 +370,7 @@ msgstr ""
 "Mögliche Eingabefehler gefunden:\n"
 "\n"
 
-#: sprintFont.py:945
+#: sprintFont.py:967
 msgid ""
 "\n"
 "\n"
@@ -361,11 +380,22 @@ msgstr ""
 "\n"
 "Möchten Sie den Export fortsetzen?"
 
-#: sprintFont.py:946
-msgid "warning"
-msgstr "Warnung"
+#: sprintFont.py:987
+#, python-brace-format
+msgid ""
+"The following file(s) already exist:\n"
+"\n"
+"{}\n"
+"\n"
+"Do you want to overwrite?"
+msgstr ""
+"Die folgende(n) Datei(en) existieren bereits:\n"
+"\n"
+"{}\n"
+"\n"
+"Möchten Sie diese überschreiben?"
 
-#: sprintFont.py:958 sprintFont.py:1102
+#: sprintFont.py:997 sprintFont.py:1142
 #, python-brace-format
 msgid ""
 "Failed to save file.\n"
@@ -374,20 +404,27 @@ msgstr ""
 "Datei konnte nicht gespeichert werden.\n"
 "{}"
 
-#: sprintFont.py:960
-msgid "Export file successfully"
-msgstr "Datei erfolgreich exportiert"
+#: sprintFont.py:1000
+#, python-brace-format
+msgid ""
+"Export file successfully:\n"
+"\n"
+"{}"
+msgstr ""
+"Datei erfolgreich exportiert:\n"
+"\n"
+"{}"
 
 #: app/autorouter_handler.py:26 app/autorouter_handler.py:58
-#: app/footprint_svg_handler.py:54 sprintFont.py:993 sprintFont.py:1233
+#: app/footprint_svg_handler.py:54 sprintFont.py:1033 sprintFont.py:1273
 msgid "The file format is not supported"
 msgstr "Das Dateiformat wird nicht unterstützt"
 
-#: sprintFont.py:1010
+#: sprintFont.py:1050
 msgid "Convert svg image failed"
 msgstr "Konvertierung des SVG-Bildes fehlgeschlagen"
 
-#: sprintFont.py:1031
+#: sprintFont.py:1071
 #, python-brace-format
 msgid ""
 "File does not exist\n"
@@ -396,47 +433,47 @@ msgstr ""
 "Datei existiert nicht\n"
 "{}"
 
-#: sprintFont.py:1094
+#: sprintFont.py:1134
 msgid "Save to a text file"
 msgstr "Als Textdatei speichern"
 
-#: sprintFont.py:1094
+#: sprintFont.py:1134
 msgid "Text files"
 msgstr "Textdateien"
 
-#: sprintFont.py:1130
+#: sprintFont.py:1170
 msgid "  New version found, double-click to show details"
 msgstr "  Neue Version gefunden, doppelklicken für Details"
 
-#: sprintFont.py:1138
+#: sprintFont.py:1178
 msgid "Item"
 msgstr "Artikel"
 
-#: sprintFont.py:1139
+#: sprintFont.py:1179
 msgid "Value"
 msgstr "Wert"
 
-#: sprintFont.py:1141 sprintFont.py:1163
+#: sprintFont.py:1181 sprintFont.py:1203
 msgid "Track width"
 msgstr "Leitungsbreite"
 
-#: sprintFont.py:1142 sprintFont.py:1165
+#: sprintFont.py:1182 sprintFont.py:1205
 msgid "Via diameter"
 msgstr "Durchmesser des Vias"
 
-#: sprintFont.py:1143 sprintFont.py:1167
+#: sprintFont.py:1183 sprintFont.py:1207
 msgid "Via drill"
 msgstr "Via-Bohrung"
 
-#: sprintFont.py:1144 sprintFont.py:1169
+#: sprintFont.py:1184 sprintFont.py:1209
 msgid "Clearance"
 msgstr "Mindestabstand"
 
-#: sprintFont.py:1145 sprintFont.py:1171
+#: sprintFont.py:1185 sprintFont.py:1211
 msgid "Smd-Smd Clearance"
 msgstr "Mindestabstand zwischen SMD-Komponenten"
 
-#: sprintFont.py:1159
+#: sprintFont.py:1199
 #, python-brace-format
 msgid ""
 "\n"
@@ -447,48 +484,48 @@ msgstr ""
 "Bitte geben Sie einen neuen Wert für den Parameter '{}'\n"
 "Die Einheit ist mm\n"
 
-#: sprintFont.py:1161
+#: sprintFont.py:1201
 msgid "Edit parameter"
 msgstr "Parameter bearbeiten"
 
-#: sprintFont.py:1174
+#: sprintFont.py:1214
 msgid "Value must be no less than 0.01"
 msgstr "Wert darf nicht kleiner als 0.01 sein"
 
-#: sprintFont.py:1183
+#: sprintFont.py:1223
 msgid "DSN file is empty"
 msgstr "DSN-Datei ist leer"
 
-#: sprintFont.py:1249
+#: sprintFont.py:1289
 msgid "whole board"
 msgstr "gesamte Platine"
 
-#: sprintFont.py:1249
+#: sprintFont.py:1289
 msgid "partial"
 msgstr "teilweise"
 
-#: sprintFont.py:1250
+#: sprintFont.py:1290
 #, python-brace-format
 msgid "  In [{}] : {}"
 msgstr "  In [{}] : {}"
 
-#: sprintFont.py:1252
+#: sprintFont.py:1292
 msgid "  Standalone mode"
 msgstr "  Standalone-Modus"
 
-#: sprintFont.py:1264
+#: sprintFont.py:1304
 msgid "  Releases: "
 msgstr "  Veröffentlichungen: "
 
-#: sprintFont.py:1266
+#: sprintFont.py:1306
 msgid "  Report bugs: "
 msgstr "  Fehler melden: "
 
-#: sprintFont.py:1309
+#: sprintFont.py:1349
 msgid "No components on the board"
 msgstr "Keine Komponenten auf der Platine"
 
-#: sprintFont.py:1316
+#: sprintFont.py:1356
 #, python-brace-format
 msgid ""
 "Error parsing input file:\n"
@@ -497,33 +534,33 @@ msgstr ""
 "Fehler beim Analysieren der Eingabedatei:\n"
 "{}"
 
-#: sprintFont.py:1320
+#: sprintFont.py:1360
 msgid "Failed to parse input file"
 msgstr "Fehler beim Analysieren der Eingabedatei"
 
-#: sprintFont.py:1359 sprintFont.py:1370
+#: sprintFont.py:1399 sprintFont.py:1410
 msgid "Please click the Adjust button first to match the trace length"
 msgstr ""
 "Bitte zuerst auf die Schaltfläche „Anpassen“ klicken, um die Tracelänge "
 "anzupassen"
 
-#: sprintFont.py:1392
+#: sprintFont.py:1432
 msgid "At least two traces must be selected"
 msgstr "Mindestens zwei Spuren müssen ausgewählt werden"
 
-#: sprintFont.py:1507
+#: sprintFont.py:1547
 msgid "At least one override (Then) entry must be enabled."
 msgstr "Mindestens ein Override-Eintrag (Then) muss aktiv sein."
 
-#: sprintFont.py:1511
+#: sprintFont.py:1551
 msgid "Enable at least one search condition (If)."
 msgstr "Aktivieren Sie mindestens eine Suchbedingung (If)."
 
-#: sprintFont.py:1516
+#: sprintFont.py:1556
 msgid "No elements were modified."
 msgstr "Keine Elemente geändert."
 
-#: sprintFont.py:1519
+#: sprintFont.py:1559
 #, python-brace-format
 msgid "Found and successfully modified {} element(s)."
 msgstr "{} Elemente gefunden und erfolgreich geändert."
@@ -696,37 +733,43 @@ msgstr ""
 "Fehler von easyEDA:\n"
 "{}"
 
-#: conversion/sprint_to_jlcpcb.py:181
+#: conversion/sprint_to_jlcpcb.py:193
 msgid "No SMT components with package found on the board."
 msgstr "Keine SMT-Komponenten mit Gehäuse auf der Leiterplatte gefunden."
 
-#: conversion/sprint_to_jlcpcb.py:187
+#: conversion/sprint_to_jlcpcb.py:199
 #, python-brace-format
-msgid "Component(s) have Pick & Place enabled but Package is empty: {}"
+msgid "Component(s) have LCSC Part # but Pick & Place is disabled: {}"
 msgstr ""
-"Komponente(n) haben Pick & Place aktiviert, aber das Gehäuse ist leer: {}"
+"Bauteil(e) haben eine LCSC-Teilenummer, aber Pick & Place ist deaktiviert: "
+"{}"
 
-#: conversion/sprint_to_jlcpcb.py:192
+#: conversion/sprint_to_jlcpcb.py:203
+#, python-brace-format
+msgid "Component(s) to be exported have empty Package: {}"
+msgstr "Zu exportierende Bauteile haben ein leeres Gehäuse (Package): {}"
+
+#: conversion/sprint_to_jlcpcb.py:208
 #, python-brace-format
 msgid "{} SMT component(s) have an empty Designator."
 msgstr "{} SMT-Komponente(n) haben keinen Designator."
 
-#: conversion/sprint_to_jlcpcb.py:197
+#: conversion/sprint_to_jlcpcb.py:213
 #, python-brace-format
 msgid "Designators ending with '?' (unannotated components): {}"
 msgstr "Designatoren mit '?' am Ende (nicht annotierte Komponenten): {}"
 
-#: conversion/sprint_to_jlcpcb.py:209
+#: conversion/sprint_to_jlcpcb.py:225
 #, python-brace-format
 msgid "Duplicate designators found: {}"
 msgstr "Doppelte Designatoren gefunden: {}"
 
-#: conversion/sprint_to_jlcpcb.py:234
+#: conversion/sprint_to_jlcpcb.py:262
 #, python-brace-format
 msgid "Same component '{}' ({}) has different LCSC part numbers: {}"
 msgstr "Gleiche Komponente '{}' ({}) hat verschiedene LCSC-Teilenummern: {}"
 
-#: conversion/sprint_to_jlcpcb.py:240
+#: conversion/sprint_to_jlcpcb.py:268
 #, python-brace-format
 msgid ""
 "Same component '{}' ({}) has inconsistent LCSC numbers: [{}] on {}, but "
@@ -735,7 +778,7 @@ msgstr ""
 "Gleiche Komponente '{}' ({}) hat inkonsistente LCSC-Nummern: [{}] auf {}, "
 "fehlt aber auf {}"
 
-#: conversion/sprint_to_jlcpcb.py:251
+#: conversion/sprint_to_jlcpcb.py:279
 #, python-brace-format
 msgid "LCSC part number '{}' is assigned to different components: {}"
 msgstr "LCSC-Teilenummer '{}' ist verschiedenen Komponenten zugewiesen: {}"

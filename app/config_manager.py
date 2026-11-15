@@ -104,6 +104,7 @@ class ConfigManager:
             'importFootprintText': str(app.chkImportFootprintText.value()),
             'exportFormat': str(app.cmbExportFormat.current()),
             'exportLayer': str(app.cmbExportLayer.current()),
+            'lastExportDir': getattr(app, 'lastExportDir', ''),
             'svgQrcode': str(app.cmbSvgQrcode.current()),
             'svgMode': str(app.cmbSvgMode.current()), 
             'svgLayer': str(app.cmbSvgLayer.current()),
@@ -204,6 +205,7 @@ class ConfigManager:
         lastExportLayer = str_to_int(cfg.get('exportLayer', '0'), 100)
         if 0 <= lastExportLayer < len(app.cmbExportLayerList):
             app.cmbExportLayer.current(lastExportLayer)
+        app.lastExportDir = cfg.get('lastExportDir', '')
         
         # SVG页面
         svgQrcode = str_to_int(cfg.get('svgQrcode', '0'), 100)

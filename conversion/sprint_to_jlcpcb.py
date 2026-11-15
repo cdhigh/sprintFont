@@ -76,7 +76,19 @@ class JlcpcbGenerator:
 
     #收集板上参与 SMT 贴片的有效元件
     def getComponents(self):
-        return [c for c in self.getAllComponents() if self.isSmtComponent(c)]
+        allComps = self.getAllComponents()
+        #若板上存在带有有效LCSC料号的元件，以LCSC料号作为待导出元件的判定准则
+        lcscComps = []
+        for c in allComps:
+            cCol, pkg, lcscPart = self.extractPartInfo(c)
+            if lcscPart:
+                lcscComps.append(c)
+
+        if lcscComps:
+            return lcscComps
+        else:
+            #整板均未指定LCSC料号时，回退为导出所有带封装且未禁用贴片的元件
+            return [c for c in allComps if self.isSmtComponent(c)]
 
     #提取元件规格和立创料号
     @staticmethod
@@ -86,13 +98,13 @@ class JlcpcbGenerator:
         comment = comp.comment.strip()
         package = comp.package.strip()
 
-        #提取LCSC器件编号 (例如 C25804)
+        #提取LCSC器件编号 (例如 C25804, C999，至少3位数字，避免误匹配C1/C2等电容位号)
         lcscPart = ''
-        m = re.search(r'\b(C\d+)\b', comment, re.IGNORECASE)
+        m = re.search(r'\b(C\d{3,})\b', comment, re.IGNORECASE)
         if m:
             lcscPart = m.group(1).upper()
         else:
-            m = re.search(r'\b(C\d+)\b', value, re.IGNORECASE)
+            m = re.search(r'\b(C\d{3,})\b', value, re.IGNORECASE)
             if m:
                 lcscPart = m.group(1).upper()
 
@@ -175,18 +187,22 @@ class JlcpcbGenerator:
         warnings = []
 
         allComps = self.getAllComponents()
-        smtComps = [c for c in allComps if self.isSmtComponent(c)]
+        smtComps = self.getComponents()
 
         if not smtComps:
             errors.append(_("No SMT components with package found on the board."))
             return errors, warnings
 
-        #3.1.1 检查明确开启贴片但缺少封装的元件
-        missingPkg = [c.compName.strip() or '?' for c in allComps if c.usePickplace is True and not c.package.strip()]
-        if missingPkg:
-            errors.append(_("Component(s) have Pick & Place enabled but Package is empty: {}").format(', '.join(missingPkg)))
+        #3.1.1 检查待导出元件中是否有禁用贴片或缺少封装的
+        disabledPnp = [c.compName.strip() or '?' for c in smtComps if c.usePickplace is False]
+        if disabledPnp:
+            errors.append(_("Component(s) have LCSC Part # but Pick & Place is disabled: {}").format(', '.join(disabledPnp)))
 
-        #3.1.2 检查 Designator 不能为空 (针对SMT元件)
+        missingPkg = [c.compName.strip() or '?' for c in smtComps if not c.package.strip()]
+        if missingPkg:
+            errors.append(_("Component(s) to be exported have empty Package: {}").format(', '.join(missingPkg)))
+
+        #3.1.2 检查 Designator 不能为空 (针对待导出元件)
         emptyDesComps = [c for c in smtComps if not c.compName.strip()]
         if emptyDesComps:
             errors.append(_("{} SMT component(s) have an empty Designator.").format(len(emptyDesComps)))
@@ -221,6 +237,18 @@ class JlcpcbGenerator:
             specMap[partKey].append((compName, lcscPart))
             if lcscPart:
                 lcscToSpecs[lcscPart].append((partKey, compName))
+
+        #检查是否有未导出但规格相同(同Value同Package)的元件漏填了LCSC料号
+        exportedLcscSpecs = {partKey: lcsc for partKey, items in specMap.items() for _, lcsc in items if lcsc}
+        candidateComps = [c for c in allComps if (c not in smtComps) and c.package.strip()]
+        for c in candidateComps:
+            cName = c.compName.strip()
+            if not cName:
+                continue
+            cVal, cPkg, cLcsc = self.extractPartInfo(c)
+            cKey = (cVal, cPkg)
+            if (not cLcsc) and (cKey in exportedLcscSpecs):
+                specMap[cKey].append((cName, ''))
 
         #检查 A & B: 相同规格器件的立创料号一致性
         for (val, pkg), items in specMap.items():
@@ -262,7 +290,7 @@ class JlcpcbGenerator:
     #导出单独的BOM文件
     def exportBom(self, filePath, ignoreErrors=False):
         if not ignoreErrors:
-            errors, _ = self.validate()
+            errors, warnings = self.validate()
             if errors:
                 return '\n'.join(errors)
         comps = self.getComponents()
@@ -278,7 +306,7 @@ class JlcpcbGenerator:
     #导出单独的CPL文件
     def exportCpl(self, filePath, ignoreErrors=False):
         if not ignoreErrors:
-            errors, _ = self.validate()
+            errors, warnings = self.validate()
             if errors:
                 return '\n'.join(errors)
         comps = self.getComponents()
@@ -296,7 +324,7 @@ class JlcpcbGenerator:
     #返回空字符串表示成功，非空字符串为错误信息
     def generate(self, outputFile, ignoreErrors=False):
         if not ignoreErrors:
-            errors, _ = self.validate()
+            errors, warnings = self.validate()
             if errors:
                 return '\n'.join(errors)
 
