@@ -75,10 +75,13 @@ def pad(x, y, w, h, canvas_h=100.0, layer=COPPER):
 
 
 def line(points, width=0.2, canvas_h=100.0, layer=SILK):
-    """Polyline through points [(x, y), ...]. 2-point lines verified; app itself writes 3-5 points."""
+    """Polyline through points [(x, y), ...]. 2-point lines verified; app itself writes 3-5 points.
+    Width is stored as u32 (0.1 um units) at +0x11 - verified against app-saved files. NOTE: the
+    f32 field at +0x0D is NOT the width (it is stale memory residue in real files); writing the
+    width there (an earlier version of this writer) makes every line render at 0.15 mm."""
     r = bytearray(LINE)
     r[0x16] = layer
-    struct.pack_into("<f", r, 0x0D, _f(width))
+    struct.pack_into("<I", r, 0x11, int(round(_f(width))))
     r += struct.pack("<I", len(points))
     for x, y in points:
         r += struct.pack("<2f", _f(x), _f(y - canvas_h))
@@ -157,7 +160,9 @@ def tht_pad(x, y, outer, drill, canvas_h=100.0, plated=False, thermal=False,
              from +X) is kept by the app - verified horizontal, vertical, 45 deg.
       layer    copper side, u8 at +0x16 (C1 = 1 top, C2 = 3 bottom)
       plated   "through pad" (hole metallisation)  u8 at +0x39 - unplated holes do NOT connect
-               top and bottom copper
+               top and bottom copper. CAUTION: in app-saved boards only ~9% of THT pads have
+               +0x39 = 1 (all via-sized), so this byte may actually be the app's "Via" flag
+               rather than plating; the mapping here is the original RE reading (unverified).
       thermal  "thermal pad" (thermal relief)     u8 at +0x32; the app also set +0x39 with it,
                so thermal=True implies plated=True here (same as the app's saved file)."""
     r = bytearray(THT)
@@ -250,12 +255,14 @@ def latin_text(s, x, y, height=2.0, canvas_h=100.0):
 
 # ------------------------------------------------------------------------- file I/O
 def build(path, objects, canvas_h=100.0):
-    """objects: list of records (bytes) or lists of records. Writes the file."""
+    """objects: list of records (bytes) or lists of records. Writes the file.
+    After the objects come exactly 4*n_pads zero bytes (verified against app-saved files,
+    including multi-board files where the next board header follows immediately)."""
     recs = []
     for o in objects:
         recs += o if isinstance(o, list) else [o]
     n_pads = sum(1 for r in recs if r[0] in (2, 8))
-    data = HEAD + struct.pack("<I", len(recs)) + b"".join(recs) + bytes(4 + 4 * n_pads) + TAIL
+    data = HEAD + struct.pack("<I", len(recs)) + b"".join(recs) + bytes(4 * n_pads) + TAIL
     with open(path, "wb") as f:
         f.write(data)
     return data
@@ -263,25 +270,33 @@ def build(path, objects, canvas_h=100.0):
 
 def walk(data):
     """Yield (offset, type, length) for top-level objects. Handles pads(8), lines(6),
-    circles(5), text(7), zones(4), through-hole pads(2)."""
+    circles(5), text(7), zones(4), through-hole pads(2).
+    Both branches skip the element-name string that follows the label string (empty in
+    practice, but a nonzero length must not derail the walk)."""
     n = struct.unpack_from("<I", data, COUNT_OFS)[0]
     o = COUNT_OFS + 4
     for _ in range(n):
         t = data[o]
         if t == 7:
             L = struct.unpack_from("<I", data, o + 0x4D)[0]
-            p = o + 0x51 + L + 4
-            k = struct.unpack_from("<I", data, p)[0]
-            p += 4 + 4 * k
+            p = o + 0x51 + L
+            p += 4 + struct.unpack_from("<I", data, p)[0]     # element name string
+            p += 4 + 4 * struct.unpack_from("<I", data, p)[0] # group id list
             m = struct.unpack_from("<I", data, p)[0]
             p += 4
             for _ in range(m):
                 q = struct.unpack_from("<I", data, p + 0x4D)[0]
                 p += 0x51 + 8 * q
+            if data[o + 0x17] == 1: # a component's ID text: component properties follow
+                p += 4 + 4 + 1 + 8
+                for _ in range(2):
+                    p += 4 + struct.unpack_from("<I", data, p)[0]
+                p += 1
             ln = p - o
         else:
-            k = struct.unpack_from("<I", data, o + 0x55)[0]
-            p = o + 0x59 + 4 * k
+            s = struct.unpack_from("<I", data, o + 0x51)[0]
+            k = struct.unpack_from("<I", data, o + 0x55 + s)[0]
+            p = o + 0x59 + s + 4 * k
             if t == 5:
                 ln = p - o
             else:
@@ -314,9 +329,10 @@ def quad(n_pins, pitch, row, pad_len, pad_wid, cx=50.0, cy=50.0):
 # ------------------------------------------------------------------------- grouping
 def group(objects, gid):
     """Put objects (records or lists of records) into group `gid` and return the new records.
-    A group is only a tag list on each member: u32 count at +0x55 (text: after the string),
-    then the group ids, INNERMOST FIRST. There is no separate group record. Nesting is done
-    by grouping already-grouped records again - the outer id is appended:
+    A group is only a tag list on each member: after the label string and the element-name
+    string comes the u32 group-id count, then the group ids, INNERMOST FIRST. There is no
+    separate group record. Nesting is done by grouping already-grouped records again - the
+    outer id is appended:
         pins_l = group(left_pads, 1); pins_r = group(right_pads, 2)
         part   = group(pins_l + pins_r + silk, 3)   # pads get [1, 3] / [2, 3], silk gets [3]
     Ids are plain integers chosen by the app (1, 2, 3 ... in creation order).
@@ -326,9 +342,10 @@ def group(objects, gid):
         for r in (o if isinstance(o, list) else [o]):
             if r[0] == 7:
                 L = struct.unpack_from("<I", r, 0x4D)[0]
-                p = 0x51 + L + 4
+                p = 0x51 + L
             else:
-                p = 0x55
+                p = 0x51
+            p += 4 + struct.unpack_from("<I", r, p)[0]  # element-name string (usually empty)
             k = struct.unpack_from("<I", r, p)[0]
             refs = list(struct.unpack_from("<%dI" % k, r, p + 4)) + [gid]
             out.append(r[:p] + struct.pack("<%dI" % (len(refs) + 1), len(refs), *refs) + r[p + 4 + 4 * k:])
@@ -337,7 +354,7 @@ def group(objects, gid):
 
 # ------------------------------------------------------------------- macro (.LMK) files
 # Library component ("macro"): magic, u32 object count, the object records (same layout
-# as on a board), 4 + 4*n_pads zero bytes, then a 98-byte block (pointers; copied).
+# as on a board), 4*n_pads zero bytes, then a 98-byte block (pointers; copied).
 # No board header. Geometry is RELATIVE to an origin the app picks itself: the centre
 # of the leftmost pad (ties: the topmost). Point lists and circle centres are shifted;
 # pad centre fields keep their absolute board values (the app ignores them).
@@ -353,7 +370,8 @@ def _shift(rec, dx, dy):
         x, y = struct.unpack_from("<2f", r, 0x01)
         struct.pack_into("<2f", r, 0x01, x - dx, y - dy)
         L = struct.unpack_from("<I", r, 0x4D)[0]
-        p = 0x51 + L + 4
+        p = 0x51 + L
+        p += 4 + struct.unpack_from("<I", r, p)[0]    # element name string
         p += 4 + 4 * struct.unpack_from("<I", r, p)[0]
         n = struct.unpack_from("<I", r, p)[0]
         p += 4
@@ -370,8 +388,9 @@ def _shift(rec, dx, dy):
         struct.pack_into("<2f", r, 0x01, x - dx, y - dy)
         if t == 5:
             return bytes(r)
-    k = struct.unpack_from("<I", r, 0x55)[0]
-    p = 0x59 + 4 * k
+    s = struct.unpack_from("<I", r, 0x51)[0]
+    k = struct.unpack_from("<I", r, 0x55 + s)[0]
+    p = 0x59 + s + 4 * k
     m = struct.unpack_from("<I", r, p)[0]
     for j in range(m):
         x, y = struct.unpack_from("<2f", r, p + 4 + 8 * j)
@@ -405,7 +424,7 @@ def build_macro(path, objects):
     ox, oy = macro_origin(recs)
     body = b"".join(_shift(r, ox, oy) for r in recs)
     n_pads = sum(1 for r in recs if r[0] in (2, 8))
-    data = b"\x06\x33\xaa\xff" + struct.pack("<I", len(recs)) + body + bytes(4 + 4 * n_pads) + MACRO_TAIL
+    data = b"\x06\x33\xaa\xff" + struct.pack("<I", len(recs)) + body + bytes(4 * n_pads) + MACRO_TAIL
     with open(path, "wb") as f:
         f.write(data)
     return data

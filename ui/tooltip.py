@@ -48,7 +48,7 @@ class Tooltip:
             if y1 + height > s_height - 30:
                 y1 = mouse_y - tip_delta[1] - height
                 if y1 < 0:
-                    Y1 = 0
+                    y1 = 0
             return x1, y1
 
         self.Hide()
