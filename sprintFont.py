@@ -37,8 +37,8 @@ from app.pcb_enhancements import PcbEnhancements
 #注意：app.mcp_server不能在此导入(其依赖的http.server导入耗时约0.6s)，
 #已改为在MCP后台启动线程中延迟导入，见getMcpServer
 
-__Version__ = "1.12"
-__DATE__ = "20261113"
+__Version__ = "1.13"
+__DATE__ = "20261207"
 __AUTHOR__ = "cdhigh"
 
 #DEBUG_IN_FILE = r'G:/Downloads/Example1.txt'
@@ -400,7 +400,8 @@ class Application(Application_ui):
         self.supportedExportFormats = {_("Kicad PCB File"): "*.kicad_pcb", _("EasyEDA JSON File"): "*.json",
             _("OpenSCAD File"): "*.scad", _("Layered OpenSCAD File"): "*.scad", 
             _("SVG File"): "*.svg", _("DXF File"): "*.dxf",
-            _("JLCPCB SMT Files (BOM+CPL)"): "*.csv",}
+            _("JLCPCB SMT Files (BOM+CPL)"): "*.csv",
+            _("Interactive HTML BOM"): "*.html",}
         self.cmbExportFormatList = list(self.supportedExportFormats.keys())
         self.cmbExportFormat.config(values=self.cmbExportFormatList)
         self.cmbExportFormat.current(0)
@@ -905,6 +906,7 @@ class Application(Application_ui):
         from conversion.sprint_to_svg import SVGGenerator
         from conversion.sprint_to_dxf import DXFGenerator
         from conversion.sprint_to_jlcpcb import JlcpcbGenerator
+        from conversion.sprint_to_ibom import IbomGenerator
 
         self.saveConfig()
         outFileName = self.txtExportFile.text().strip()
@@ -953,7 +955,7 @@ class Application(Application_ui):
             #导出JLCPCB SMT文件时，如果Sprint-Layout中处于部分选中状态，提示用户
             if not self.pcbAll:
                 compCount = len([e for e in getattr(textIo, 'elements', []) if isinstance(e, SprintComponent)])
-                msg = _("Notice: Only the selected elements ({}) are being exported, not the whole board.\n\nTo export the whole board, please deselect all elements in Sprint-Layout before launching the plugin.\n\nDo you want to continue with only the selected elements?").format(compCount)
+                msg = _("Only {} selected component(s) will be exported.\nDeselect all first to export the whole board.\n\nContinue?").format(compCount)
                 if not askyesno(_("warning"), msg):
                     return
 
@@ -967,6 +969,15 @@ class Application(Application_ui):
                 msg = _("Found possible input mistakes:\n\n") + "\n\n".join(warnings) + _("\n\nDo you want to continue exporting?")
                 if not askyesno(_("warning"), msg):
                     return
+        elif outFmt == '*.html':
+            #导出交互式HTML焊接助手时，如果Sprint-Layout处于部分选中状态，提示用户确认
+            if not self.pcbAll:
+                compCount = len([e for e in getattr(textIo, 'elements', []) if isinstance(e, SprintComponent)])
+                msg = _("Only {} selected component(s) will be exported.\nDeselect all first to export the whole board.\n\nContinue?").format(compCount)
+                if not askyesno(_("warning"), msg):
+                    return
+            boardTitle = os.path.splitext(os.path.basename(outFileName))[0]
+            generator = IbomGenerator(textIo, pcbWidth=self.pcbWidth, pcbHeight=self.pcbHeight, title=boardTitle)
         else:
             showwarning(_('info'), _('Cannot detect export type. Please add a file extension'))
             return
@@ -997,7 +1008,16 @@ class Application(Application_ui):
             showwarning(_('info'), _('Failed to save file.\n{}').format(errStr))
         else:
             savedMsg = "\n".join(targetFiles) if (outFmt == '*.csv') else outFileName
-            showinfo(_("info"), _("Export file successfully:\n\n{}").format(savedMsg))
+            if outFmt == '*.html':
+                if askyesno(_("info"), _("Export file successfully:\n\n{}\n\nOpen in browser now?").format(savedMsg)):
+                    try:
+                        import webbrowser
+                        from pathlib import Path
+                        webbrowser.open_new_tab(Path(os.path.abspath(outFileName)).as_uri())
+                    except Exception:
+                        pass
+            else:
+                showinfo(_("info"), _("Export file successfully:\n\n{}").format(savedMsg))
     
     #转换SVG结果保存为单独一个文本文件
     def lblSaveAsSvg_Button_1(self, event):

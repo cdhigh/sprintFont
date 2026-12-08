@@ -51,7 +51,7 @@ Sprint-Layout 通过"命令行参数 + 临时文本文件 + 进程退出码"三�
 - **字体文本**：fontTools 读 ttf/otf/ttc/otc 字形 → `font_to_polygon.singleWordPolygon` 按平滑度拍平成多边形（Y 翻转 + 背面水平镜像 + 内孔 devour 合并）→ 装入 SprintTextIO；负像背景由 `FontOperations.invertFontBackground` 生成镂空外框。
 - **封装导入**：`.kicad_mod` → kicad_pcb 解析（v5/v6），遇 v7/v8 抛 FootPrint8NotSupported 降级 kicad_pcb8；立创封装 → 在线 API（商城编号→uuid→JSON）或本地 json → `LcComponent` 按 shape 类型（TRACK/PAD/ARC/CIRCLE/VIA/RECT）分发解析。
 - **导出网表**（v1.9）：`NetlistBuilder` 用并查集对铜层（C1/C2/I1/I2）元素做几何相交判定（过孔连通两面，公差 0.01mm）提取连通性 → Kicad/Lceda 导出器给走线/焊盘标注 net 号。
-- **导出**：KicadGenerator 输出完整 `(kicad_pcb ...)` 板文件；LcedaGenerator 输出 EasyEDA JSON；OpenSCADGenerator（merged/layered 两模式）；SVGGenerator；DXFGenerator（输出标准 AC1015/AutoCAD 2000 DXF，纯标准库无外部依赖，支持焊盘/钻孔/走线/圆弧/多边形/文本）；JlcpcbGenerator（输出嘉立创 SMT 标准 BOM 与 CPL/Pick-and-place CSV，焊盘中心计算消除丝印偏差，支持自然排序与LCSC料号提取）。
+- **导出**：KicadGenerator 输出完整 `(kicad_pcb ...)` 板文件；LcedaGenerator 输出 EasyEDA JSON；OpenSCADGenerator（merged/layered 两模式）；SVGGenerator；DXFGenerator（输出标准 AC1015/AutoCAD 2000 DXF，纯标准库无外部依赖，支持焊盘/钻孔/走线/圆弧/多边形/文本）；JlcpcbGenerator（输出嘉立创 SMT 标准 BOM 与 CPL/Pick-and-place CSV，焊盘中心计算消除丝印偏差，支持自然排序与LCSC料号提取）；IbomGenerator（输出零外部依赖单文件离线交互式 HTML 焊接助手，复用分层 SVG 渲染与元件元数据提取，支持正反面镜像/旋转/缩放与 localStorage 进度持久化）。
 - **泪滴/弧线/差分线**：`sprint_struct/teardrop.py`（切线几何+贝塞尔拟合）、`rounded_track.py`（切线内切圆/三点圆/贝塞尔三种）、`wire_pair_tuner.py`（独立 Toplevel 窗口，蛇形线振幅反解 + 40 轮二分查找消除长度残差）。
 
 ## 5. 双 KiCad 解析器决策

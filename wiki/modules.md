@@ -66,6 +66,7 @@
 | sprint_to_svg.py | TextIO → SVG（SVGGenerator，多边形去重、Y 镜像） |
 | sprint_to_dxf.py | TextIO → AutoCAD DXF 文件（DXFGenerator，AC1015/AutoCAD 2000，纯标准库无依赖，支持焊盘/钻孔/走线/圆弧/多边形/文本） |
 | sprint_to_jlcpcb.py | TextIO → 嘉立创 SMT 标准 4 列 BOM (`Comment,Designator,Footprint,LCSC Part #`) 与 5 列 CPL (`Designator,Mid X,Mid Y,Layer,Rotation`) CSV 文件（JlcpcbGenerator），支持自然排序、LCSC料号提取、原生几何中心对齐(Center Copper+Silk)、Package封装过滤与信息合法性校验(位号为空/重复/?未分配、同器件不同料号) |
+| sprint_to_ibom.py | TextIO → 单文件离线交互式 HTML 焊接助手（IbomGenerator，零外部依赖，纯英文界面），支持 F/B/FB 正反面视图、背面镜像、90° 旋转、滚轮缩放拖拽、按值/封装合并或展开 BOM、单颗/整组双向高亮、Pin 1 极性标记与 localStorage 焊接进度持久化 |
 | svg_to_polygon.py | SVG → TextIO（svgToPolygon）：线条模式(Track 描线) / 多边形模式(Polygon 填充)，fontTools 解析 path |
 | netlist_builder.py | `NetlistBuilder` + `UnionFind`：铜层元素几何相交 → 网表（v1.9 新增，kicad/lceda 导出共用） |
 
@@ -108,6 +109,7 @@
 | test_dxf_export.py | DXF 导出单元测试（焊盘/钻孔/走线/圆弧/覆铜/文字/单层与全层） |
 | test_mcp_server.py | MCP服务器单元测试（HTTP传输/JSON-RPC/全部工具），可独立运行：`python tests/test_mcp_server.py` |
 | test_jlcpcb_export.py | JLCPCB BOM+CPL 导出单元测试（焊盘中心计算、BOM分组自然排序、LCSC料号匹配、CPL坐标转换与文件生成） |
+| test_ibom_export.py | 交互式 HTML 焊接助手 (iBOM) 导出单元测试（元件提取/分组/正反面识别/Pin1/cutout过滤/XSS转义/空板与重复位号容错） |
 
 ## 其他目录
 

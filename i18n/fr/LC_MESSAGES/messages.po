@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-14 09:47-0300\n"
+"POT-Creation-Date: 2026-12-07 22:46-0300\n"
 "PO-Revision-Date: 2024-12-23 22:42-0300\n"
 "Last-Translator: \n"
-"Language-Team: sprintFont <LL@li.org>\n"
 "Language: fr\n"
+"Language-Team: sprintFont <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: sprintFont.py:213
 msgid "Please deselect all items before launching the plugin"
@@ -74,7 +74,7 @@ msgstr "Super fin (super lent)"
 msgid "Fine (slow)"
 msgstr "Fin (lent)"
 
-#: sprintFont.py:374 sprintFont.py:472 sprintFont.py:477
+#: sprintFont.py:374 sprintFont.py:473 sprintFont.py:478
 msgid "Normal"
 msgstr "Normal"
 
@@ -106,7 +106,7 @@ msgstr "Fichier JSON EasyEDA"
 msgid "OpenSCAD File"
 msgstr "Fichier OpenSCAD"
 
-#: sprintFont.py:401 sprintFont.py:946
+#: sprintFont.py:401 sprintFont.py:948
 msgid "Layered OpenSCAD File"
 msgstr "Fichier OpenSCAD multicouche"
 
@@ -122,111 +122,115 @@ msgstr "Fichier DXF"
 msgid "JLCPCB SMT Files (BOM+CPL)"
 msgstr "Fichiers SMT JLCPCB (BOM+CPL)"
 
-#: sprintFont.py:409
+#: sprintFont.py:404
+msgid "Interactive HTML BOM"
+msgstr "BOM HTML interactif"
+
+#: sprintFont.py:410
 msgid "SVG"
 msgstr "SVG"
 
-#: sprintFont.py:409
+#: sprintFont.py:410
 msgid "Qrcode"
 msgstr "QR code"
 
-#: sprintFont.py:414 sprintFont.py:462
+#: sprintFont.py:415 sprintFont.py:463
 msgid "Track"
 msgstr "Piste"
 
-#: sprintFont.py:414
+#: sprintFont.py:415
 msgid "Polygon"
 msgstr "Polygone"
 
-#: sprintFont.py:438
+#: sprintFont.py:439
 msgid "PTH pad"
 msgstr "PTH pad"
 
-#: sprintFont.py:438 sprintFont.py:462
+#: sprintFont.py:439 sprintFont.py:463
 msgid "SMD pad"
 msgstr "SMD pad"
 
-#: sprintFont.py:438
+#: sprintFont.py:439
 msgid "PTH/SMD"
 msgstr "PTH/SMD"
 
-#: sprintFont.py:443
+#: sprintFont.py:444
 msgid "Tangent"
 msgstr "Tangent"
 
-#: sprintFont.py:443
+#: sprintFont.py:444
 msgid "Three-point"
 msgstr "Trois points"
 
-#: sprintFont.py:443
+#: sprintFont.py:444
 msgid "Bezier"
 msgstr "Bézier"
 
-#: sprintFont.py:457
+#: sprintFont.py:458
 msgid "Single-sided"
 msgstr "Unilatéral"
 
-#: sprintFont.py:457
+#: sprintFont.py:458
 msgid "Double-sided"
 msgstr "Bilatéral"
 
-#: sprintFont.py:462 ui/sprint_font_ui.py:1518
+#: sprintFont.py:463 ui/sprint_font_ui.py:1518
 msgid "Text"
 msgstr "Texte"
 
-#: sprintFont.py:462
+#: sprintFont.py:463
 msgid "Pad"
 msgstr "Pastille"
 
-#: sprintFont.py:472
+#: sprintFont.py:473
 msgid "Thin"
 msgstr "Fin"
 
-#: sprintFont.py:472
+#: sprintFont.py:473
 msgid "Bold"
 msgstr "Gras"
 
-#: sprintFont.py:477
+#: sprintFont.py:478
 msgid "Narrow"
 msgstr "Étroit"
 
-#: sprintFont.py:477
+#: sprintFont.py:478
 msgid "Wide"
 msgstr "Large"
 
-#: sprintFont.py:496
+#: sprintFont.py:497
 msgid "Round"
 msgstr "Rond"
 
-#: sprintFont.py:496
+#: sprintFont.py:497
 msgid "Octagon"
 msgstr "Octogone"
 
-#: sprintFont.py:496
+#: sprintFont.py:497
 msgid "Square"
 msgstr "Carré"
 
-#: sprintFont.py:497
+#: sprintFont.py:498
 msgid "Round, horizontal"
 msgstr "Rond, horizontal"
 
-#: sprintFont.py:497
+#: sprintFont.py:498
 msgid "Octagon, horizontal"
 msgstr "Octogone, horizontal"
 
-#: sprintFont.py:497
+#: sprintFont.py:498
 msgid "Rectangle, horizontal"
 msgstr "Rectangle, horizontal"
 
-#: sprintFont.py:498
+#: sprintFont.py:499
 msgid "Round, vertical"
 msgstr "Rond, vertical"
 
-#: sprintFont.py:498
+#: sprintFont.py:499
 msgid "Octagon, vertical"
 msgstr "Octogone, vertical"
 
-#: sprintFont.py:498
+#: sprintFont.py:499
 msgid "Rectangle, vertical"
 msgstr "Rectangle, vertical"
 
@@ -236,21 +240,22 @@ msgstr "Rectangle, vertical"
 #: app/pcb_enhancements.py:40 app/pcb_enhancements.py:50
 #: app/pcb_enhancements.py:53 app/pcb_enhancements.py:203
 #: app/pcb_enhancements.py:221 app/pcb_enhancements.py:224
-#: app/pcb_enhancements.py:242 app/settings_dialog.py:375 sprintFont.py:595
-#: sprintFont.py:622 sprintFont.py:682 sprintFont.py:717 sprintFont.py:833
-#: sprintFont.py:852 sprintFont.py:854 sprintFont.py:888 sprintFont.py:891
-#: sprintFont.py:893 sprintFont.py:913 sprintFont.py:916 sprintFont.py:964
-#: sprintFont.py:971 sprintFont.py:997 sprintFont.py:1000 sprintFont.py:1020
-#: sprintFont.py:1028 sprintFont.py:1033 sprintFont.py:1046 sprintFont.py:1050
-#: sprintFont.py:1062 sprintFont.py:1071 sprintFont.py:1142 sprintFont.py:1214
-#: sprintFont.py:1223 sprintFont.py:1273 sprintFont.py:1281 sprintFont.py:1345
-#: sprintFont.py:1349 sprintFont.py:1356 sprintFont.py:1360 sprintFont.py:1399
-#: sprintFont.py:1410 sprintFont.py:1432 sprintFont.py:1547 sprintFont.py:1551
-#: sprintFont.py:1556 sprintFont.py:1559 sprint_struct/wire_pair_tuner.py:92
+#: app/pcb_enhancements.py:242 app/settings_dialog.py:375 sprintFont.py:596
+#: sprintFont.py:623 sprintFont.py:683 sprintFont.py:718 sprintFont.py:834
+#: sprintFont.py:853 sprintFont.py:855 sprintFont.py:889 sprintFont.py:892
+#: sprintFont.py:894 sprintFont.py:915 sprintFont.py:918 sprintFont.py:966
+#: sprintFont.py:982 sprintFont.py:1008 sprintFont.py:1012 sprintFont.py:1020
+#: sprintFont.py:1040 sprintFont.py:1048 sprintFont.py:1053 sprintFont.py:1066
+#: sprintFont.py:1070 sprintFont.py:1082 sprintFont.py:1091 sprintFont.py:1162
+#: sprintFont.py:1234 sprintFont.py:1243 sprintFont.py:1293 sprintFont.py:1301
+#: sprintFont.py:1365 sprintFont.py:1369 sprintFont.py:1376 sprintFont.py:1380
+#: sprintFont.py:1419 sprintFont.py:1430 sprintFont.py:1452 sprintFont.py:1567
+#: sprintFont.py:1571 sprintFont.py:1576 sprintFont.py:1579
+#: sprint_struct/wire_pair_tuner.py:92
 msgid "info"
 msgstr "Informations"
 
-#: sprintFont.py:595
+#: sprintFont.py:596
 #, python-brace-format
 msgid ""
 "Failed to parse input file:\n"
@@ -261,60 +266,61 @@ msgstr ""
 "Échec de l'analyse du fichier d'entrée :\n"
 "{}\n"
 "\n"
-"Seuls les éléments nouvellement ajoutés peuvent être transférés vers Sprint-Layout."
+"Seuls les éléments nouvellement ajoutés peuvent être transférés vers "
+"Sprint-Layout."
 
-#: app/settings_dialog.py:194 sprintFont.py:643
+#: app/settings_dialog.py:194 sprintFont.py:644
 msgid "Settings"
 msgstr "Paramètres"
 
-#: sprintFont.py:682
+#: sprintFont.py:683
 msgid "MCP board can only be applied when launched from Sprint-Layout"
 msgstr ""
 "La carte MCP ne peut être appliquée que si elle est lancée depuis Sprint-"
 "Layout"
 
-#: sprintFont.py:717
+#: sprintFont.py:718
 msgid "No elements to transfer to Sprint-Layout"
 msgstr "Aucun élément à transférer vers Sprint-Layout"
 
-#: sprintFont.py:728
+#: sprintFont.py:729
 msgid "Kicad footprint"
 msgstr "Fichier de module Kicad"
 
-#: sprintFont.py:729
+#: sprintFont.py:730
 msgid "easyEDA footprint"
 msgstr "Fichier de module EasyEDA"
 
-#: sprintFont.py:729 sprintFont.py:744 sprintFont.py:762 sprintFont.py:768
-#: sprintFont.py:777 sprintFont.py:1134
+#: sprintFont.py:730 sprintFont.py:745 sprintFont.py:763 sprintFont.py:769
+#: sprintFont.py:778 sprintFont.py:1154
 msgid "All files"
 msgstr "Tous les fichiers"
 
-#: sprintFont.py:743
+#: sprintFont.py:744
 msgid "All supported files"
 msgstr "Tous les fichiers supportés"
 
-#: sprintFont.py:762
+#: sprintFont.py:763
 msgid "SVG files"
 msgstr "Fichiers SVG"
 
-#: sprintFont.py:768
+#: sprintFont.py:769
 msgid "Specctra DSN files"
 msgstr "Fichiers DSN de routage automatique"
 
-#: sprintFont.py:777
+#: sprintFont.py:778
 msgid "Specctra session files"
 msgstr "Fichiers de session de routage automatique"
 
-#: sprintFont.py:833
+#: sprintFont.py:834
 msgid "Text is empty"
 msgstr "Le texte est vide"
 
-#: sprintFont.py:852
+#: sprintFont.py:853
 msgid "Failed to generate text"
 msgstr "Échec de la création du texte"
 
-#: sprintFont.py:891
+#: sprintFont.py:892
 msgid ""
 "Failed to parse content\n"
 "Maybe Id error or Internet disconnected?"
@@ -322,40 +328,38 @@ msgstr ""
 "Erreur d'analyse du contenu\n"
 "Peut-être une erreur d'ID ou une déconnexion Internet ?"
 
-#: sprintFont.py:893
+#: sprintFont.py:894
 msgid "Failed to parse file content"
 msgstr "Erreur d'analyse du contenu du fichier"
 
-#: sprintFont.py:913 sprintFont.py:1020 sprintFont.py:1062
+#: sprintFont.py:915 sprintFont.py:1040 sprintFont.py:1082
 msgid "Input is empty"
 msgstr "L'entrée est vide"
 
-#: sprintFont.py:916 sprintFont.py:971
+#: sprintFont.py:918 sprintFont.py:982
 msgid "Cannot detect export type. Please add a file extension"
 msgstr ""
-"Impossible de détecter le type d’export. Veuillez ajouter une extension de "
-"fichier"
+"Impossible de détecter le type d’export. Veuillez ajouter une extension "
+"de fichier"
 
-#: sprintFont.py:956
+#: sprintFont.py:958 sprintFont.py:976
 #, python-brace-format
 msgid ""
-"Notice: Only the selected elements ({}) are being exported, not the whole board.\n"
+"Only {} selected component(s) will be exported.\n"
+"Deselect all first to export the whole board.\n"
 "\n"
-"To export the whole board, please deselect all elements in Sprint-Layout before launching the plugin.\n"
-"\n"
-"Do you want to continue with only the selected elements?"
+"Continue?"
 msgstr ""
-"Remarque : Seuls les éléments sélectionnés ({}) vont être exportés, et non l'ensemble du circuit.\n"
+"Seul(s) {} composant(s) sélectionné(s) sera/seront exporté(s).\n"
+"Désélectionnez tout d'abord pour exporter toute la carte.\n"
 "\n"
-"Pour exporter tout le circuit, veuillez désélectionner tous les éléments dans Sprint-Layout avant de lancer le plugin.\n"
-"\n"
-"Voulez-vous continuer avec uniquement les éléments sélectionnés ?"
+"Continuer ?"
 
-#: sprintFont.py:957 sprintFont.py:968 sprintFont.py:988
+#: sprintFont.py:959 sprintFont.py:970 sprintFont.py:977 sprintFont.py:999
 msgid "warning"
 msgstr "avertissement"
 
-#: sprintFont.py:964
+#: sprintFont.py:966
 msgid ""
 "Cannot export JLCPCB SMT files due to errors:\n"
 "\n"
@@ -363,7 +367,7 @@ msgstr ""
 "Impossible d'exporter les fichiers SMT JLCPCB en raison d'erreurs :\n"
 "\n"
 
-#: sprintFont.py:967
+#: sprintFont.py:969
 msgid ""
 "Found possible input mistakes:\n"
 "\n"
@@ -371,7 +375,7 @@ msgstr ""
 "Erreurs de saisie possibles détectées :\n"
 "\n"
 
-#: sprintFont.py:967
+#: sprintFont.py:969
 msgid ""
 "\n"
 "\n"
@@ -381,7 +385,7 @@ msgstr ""
 "\n"
 "Voulez-vous continuer l'exportation ?"
 
-#: sprintFont.py:987
+#: sprintFont.py:998
 #, python-brace-format
 msgid ""
 "The following file(s) already exist:\n"
@@ -396,7 +400,7 @@ msgstr ""
 "\n"
 "Voulez-vous les écraser ?"
 
-#: sprintFont.py:997 sprintFont.py:1142
+#: sprintFont.py:1008 sprintFont.py:1162
 #, python-brace-format
 msgid ""
 "Failed to save file.\n"
@@ -405,7 +409,22 @@ msgstr ""
 "Échec de l'enregistrement du fichier.\n"
 "{}"
 
-#: sprintFont.py:1000
+#: sprintFont.py:1012
+#, python-brace-format
+msgid ""
+"Export file successfully:\n"
+"\n"
+"{}\n"
+"\n"
+"Open in browser now?"
+msgstr ""
+"Fichier exporté avec succès :\n"
+"\n"
+"{}\n"
+"\n"
+"Ouvrir dans le navigateur ?"
+
+#: sprintFont.py:1020
 #, python-brace-format
 msgid ""
 "Export file successfully:\n"
@@ -417,15 +436,15 @@ msgstr ""
 "{}"
 
 #: app/autorouter_handler.py:26 app/autorouter_handler.py:58
-#: app/footprint_svg_handler.py:54 sprintFont.py:1033 sprintFont.py:1273
+#: app/footprint_svg_handler.py:54 sprintFont.py:1053 sprintFont.py:1293
 msgid "The file format is not supported"
 msgstr "Le format de fichier n'est pas supporté"
 
-#: sprintFont.py:1050
+#: sprintFont.py:1070
 msgid "Convert svg image failed"
 msgstr "Échec de la conversion de l'image SVG"
 
-#: sprintFont.py:1071
+#: sprintFont.py:1091
 #, python-brace-format
 msgid ""
 "File does not exist\n"
@@ -434,47 +453,47 @@ msgstr ""
 "Le fichier n'existe pas\n"
 "{}"
 
-#: sprintFont.py:1134
+#: sprintFont.py:1154
 msgid "Save to a text file"
 msgstr "Enregistrer dans un fichier texte"
 
-#: sprintFont.py:1134
+#: sprintFont.py:1154
 msgid "Text files"
 msgstr "Fichiers texte"
 
-#: sprintFont.py:1170
+#: sprintFont.py:1190
 msgid "  New version found, double-click to show details"
 msgstr "  Nouvelle version trouvée, double-cliquez pour afficher les détails"
 
-#: sprintFont.py:1178
+#: sprintFont.py:1198
 msgid "Item"
 msgstr "Élément"
 
-#: sprintFont.py:1179
+#: sprintFont.py:1199
 msgid "Value"
 msgstr "Valeur"
 
-#: sprintFont.py:1181 sprintFont.py:1203
+#: sprintFont.py:1201 sprintFont.py:1223
 msgid "Track width"
 msgstr "Largeur de piste"
 
-#: sprintFont.py:1182 sprintFont.py:1205
+#: sprintFont.py:1202 sprintFont.py:1225
 msgid "Via diameter"
 msgstr "Diamètre du via"
 
-#: sprintFont.py:1183 sprintFont.py:1207
+#: sprintFont.py:1203 sprintFont.py:1227
 msgid "Via drill"
 msgstr "Perçage du via"
 
-#: sprintFont.py:1184 sprintFont.py:1209
+#: sprintFont.py:1204 sprintFont.py:1229
 msgid "Clearance"
 msgstr "Espacement minimum des pistes"
 
-#: sprintFont.py:1185 sprintFont.py:1211
+#: sprintFont.py:1205 sprintFont.py:1231
 msgid "Smd-Smd Clearance"
 msgstr "Espacement minimum SMD à SMD"
 
-#: sprintFont.py:1199
+#: sprintFont.py:1219
 #, python-brace-format
 msgid ""
 "\n"
@@ -485,48 +504,48 @@ msgstr ""
 "Veuillez entrer une nouvelle valeur pour le paramètre '{}'\n"
 "L'unité est mm\n"
 
-#: sprintFont.py:1201
+#: sprintFont.py:1221
 msgid "Edit parameter"
 msgstr "Modifier le paramètre"
 
-#: sprintFont.py:1214
+#: sprintFont.py:1234
 msgid "Value must be no less than 0.01"
 msgstr "La valeur ne doit pas être inférieure à 0.01"
 
-#: sprintFont.py:1223
+#: sprintFont.py:1243
 msgid "DSN file is empty"
 msgstr "Le fichier DSN est vide"
 
-#: sprintFont.py:1289
+#: sprintFont.py:1309
 msgid "whole board"
 msgstr "Carte complète"
 
-#: sprintFont.py:1289
+#: sprintFont.py:1309
 msgid "partial"
 msgstr "Partiel"
 
-#: sprintFont.py:1290
+#: sprintFont.py:1310
 #, python-brace-format
 msgid "  In [{}] : {}"
 msgstr "  Dans [{}] : {}"
 
-#: sprintFont.py:1292
+#: sprintFont.py:1312
 msgid "  Standalone mode"
 msgstr "  Mode autonome"
 
-#: sprintFont.py:1304
+#: sprintFont.py:1324
 msgid "  Releases: "
 msgstr "  Versions : "
 
-#: sprintFont.py:1306
+#: sprintFont.py:1326
 msgid "  Report bugs: "
 msgstr "  Signaler un bug : "
 
-#: sprintFont.py:1349
+#: sprintFont.py:1369
 msgid "No components on the board"
 msgstr "Aucun composant sur la carte"
 
-#: sprintFont.py:1356
+#: sprintFont.py:1376
 #, python-brace-format
 msgid ""
 "Error parsing input file:\n"
@@ -535,33 +554,33 @@ msgstr ""
 "Erreur lors de l'analyse du fichier d'entrée :\n"
 "{}"
 
-#: sprintFont.py:1360
+#: sprintFont.py:1380
 msgid "Failed to parse input file"
 msgstr "Échec de l'analyse du fichier d'entrée"
 
-#: sprintFont.py:1399 sprintFont.py:1410
+#: sprintFont.py:1419 sprintFont.py:1430
 msgid "Please click the Adjust button first to match the trace length"
 msgstr ""
-"Veuillez d'abord cliquer sur le bouton Ajuster pour faire correspondre la "
-"longueur de la trace"
+"Veuillez d'abord cliquer sur le bouton Ajuster pour faire correspondre la"
+" longueur de la trace"
 
-#: sprintFont.py:1432
+#: sprintFont.py:1452
 msgid "At least two traces must be selected"
 msgstr "Il faut sélectionner au moins deux traces"
 
-#: sprintFont.py:1547
+#: sprintFont.py:1567
 msgid "At least one override (Then) entry must be enabled."
 msgstr "Au moins une entrée Override (Then) doit être activée."
 
-#: sprintFont.py:1551
+#: sprintFont.py:1571
 msgid "Enable at least one search condition (If)."
 msgstr "Activez au moins une condition de recherche (If)."
 
-#: sprintFont.py:1556
+#: sprintFont.py:1576
 msgid "No elements were modified."
 msgstr "Aucun élément modifié."
 
-#: sprintFont.py:1559
+#: sprintFont.py:1579
 #, python-brace-format
 msgid "Found and successfully modified {} element(s)."
 msgstr "{} élément(s) trouvé(s) et modifié(s) avec succès."
@@ -606,8 +625,7 @@ msgstr "Accepter"
 
 #: app/mcp_status_window.py:83
 msgid "Standalone mode: use the saveTextIoFile tool to save the board"
-msgstr ""
-"Mode autonome : utilisez l'outil saveTextIoFile pour sauvegarder la carte"
+msgstr "Mode autonome : utilisez l'outil saveTextIoFile pour sauvegarder la carte"
 
 #: app/mcp_status_window.py:90
 msgid "MCP server disabled"
@@ -636,7 +654,8 @@ msgid ""
 "mistake or not delete the desired polygons\\nDo you want to continue?"
 msgstr ""
 "Opération dangereuse :\n"
-"Cette opération peut supprimer certains petits polygones par erreur ou ne pas supprimer les polygones souhaités\n"
+"Cette opération peut supprimer certains petits polygones par erreur ou ne"
+" pas supprimer les polygones souhaités\n"
 "Voulez-vous continuer?"
 
 #: app/pcb_enhancements.py:221
@@ -741,8 +760,8 @@ msgstr "Aucun composant SMT avec boîtier trouvé sur le circuit."
 #, python-brace-format
 msgid "Component(s) have LCSC Part # but Pick & Place is disabled: {}"
 msgstr ""
-"Le ou les composants ont une référence LCSC mais le placement automatique "
-"(Pick & Place) est désactivé : {}"
+"Le ou les composants ont une référence LCSC mais le placement automatique"
+" (Pick & Place) est désactivé : {}"
 
 #: conversion/sprint_to_jlcpcb.py:203
 #, python-brace-format
@@ -775,8 +794,8 @@ msgid ""
 "Same component '{}' ({}) has inconsistent LCSC numbers: [{}] on {}, but "
 "missing on {}"
 msgstr ""
-"Composant '{}' ({}) avec réf. LCSC incohérentes : [{}] sur {}, mais absent "
-"sur {}"
+"Composant '{}' ({}) avec réf. LCSC incohérentes : [{}] sur {}, mais "
+"absent sur {}"
 
 #: conversion/sprint_to_jlcpcb.py:279
 #, python-brace-format
@@ -806,7 +825,8 @@ msgid ""
 "\n"
 "{}"
 msgstr ""
-"Le glyphe pour le caractère n'a pas été trouvé dans le fichier de police sélectionné.\n"
+"Le glyphe pour le caractère n'a pas été trouvé dans le fichier de police "
+"sélectionné.\n"
 "\n"
 "{}"
 
@@ -837,7 +857,8 @@ msgid ""
 "\n"
 "{}"
 msgstr ""
-"Actuellement, seuls les composants placés sur le côté avant sont pris en charge\n"
+"Actuellement, seuls les composants placés sur le côté avant sont pris en "
+"charge\n"
 "\n"
 "{}"
 
@@ -871,16 +892,16 @@ msgstr "Confirmer"
 
 #: sprint_struct/wire_pair_tuner.py:80
 msgid ""
-"Click the short track at the desired location to add a serpentine trace for "
-"length matching"
+"Click the short track at the desired location to add a serpentine trace "
+"for length matching"
 msgstr ""
-"Cliquez sur l'emplacement souhaité sur le trajet le plus court pour ajouter "
-"un tracé en serpentin afin d'assurer la correspondance de longueur"
+"Cliquez sur l'emplacement souhaité sur le trajet le plus court pour "
+"ajouter un tracé en serpentin afin d'assurer la correspondance de "
+"longueur"
 
 #: sprint_struct/wire_pair_tuner.py:97
 msgid "Please click on a track first to add a serpentine trace"
-msgstr ""
-"Veuillez d'abord cliquer sur un trajet pour ajouter un tracé en serpentin"
+msgstr "Veuillez d'abord cliquer sur un trajet pour ajouter un tracé en serpentin"
 
 #: sprint_struct/wire_pair_tuner.py:100
 msgid "The deviation is already small enough"
@@ -918,8 +939,7 @@ msgstr "@"
 
 #: ui/sprint_font_ui.py:1511
 msgid "Recommend fonts: Segoe UI Symbol, DejaVu Sans, Noto Sans, Symbola"
-msgstr ""
-"Polices recommandées : Segoe UI Symbol, DejaVu Sans, Noto Sans, Symbola"
+msgstr "Polices recommandées : Segoe UI Symbol, DejaVu Sans, Noto Sans, Symbola"
 
 #: ui/sprint_font_ui.py:1512
 msgid "Inverted Background"
@@ -1025,7 +1045,8 @@ msgid ""
 "Only for simple images, may fail to convert complex images"
 msgstr ""
 "Note :\n"
-"Seulement pour les images simples, peut échouer à convertir des images complexes"
+"Seulement pour les images simples, peut échouer à convertir des images "
+"complexes"
 
 #: ui/sprint_font_ui.py:1551
 msgid " SVG/Qrcode "
@@ -1052,8 +1073,10 @@ msgid ""
 "Open the exported DSN file with Freerouting for autorouting\n"
 "Currently only supports all components placed on the front side"
 msgstr ""
-"Ouvrez le fichier DSN exporté avec Freerouting pour le routage automatique\n"
-"Actuellement, cela ne prend en charge que les composants placés sur la face avant"
+"Ouvrez le fichier DSN exporté avec Freerouting pour le routage "
+"automatique\n"
+"Actuellement, cela ne prend en charge que les composants placés sur la "
+"face avant"
 
 #: ui/sprint_font_ui.py:1561
 msgid "Dsn file"
@@ -1077,8 +1100,8 @@ msgstr "Type de pastille"
 
 #: ui/sprint_font_ui.py:1567
 msgid ""
-"Apply to all pads when deselecting all, otherwise apply to selected pads AND"
-" tracks only"
+"Apply to all pads when deselecting all, otherwise apply to selected pads "
+"AND tracks only"
 msgstr ""
 "Appliquer à toutes les pastilles lors de la désélection de toutes, sinon "
 "appliquer uniquement aux pastilles et pistes sélectionnées"
@@ -1121,8 +1144,8 @@ msgstr "grand d(mm)"
 
 #: ui/sprint_font_ui.py:1580
 msgid ""
-"Apply to all tracks when deselecting all, otherwise apply to selected tracks"
-" only"
+"Apply to all tracks when deselecting all, otherwise apply to selected "
+"tracks only"
 msgstr ""
 "Appliquer à toutes les pistes lors de la désélection de toutes, sinon "
 "appliquer uniquement aux pistes sélectionnées"
@@ -1271,3 +1294,4 @@ msgstr "  Copier"
 #: utils/widget_right_click.py:32
 msgid " Paste"
 msgstr "  Coller"
+
